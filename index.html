@@ -512,9 +512,19 @@ const Intro = (()=>{
     setTimeout(finish,1500);
   }
   function sampleText(worldW){
-    const W=1400,H=420,c=document.createElement('canvas'); c.width=W; c.height=H;
-    const g=c.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle';
-    g.font='400 330px "Instrument Serif", Georgia, serif'; g.fillText('DOUZI',W/2,H/2+18);
+    const narrow=innerWidth<700, W=1400, H=narrow?640:300, c=document.createElement('canvas'); c.width=W; c.height=H;
+    const g=c.getContext('2d'); g.fillStyle='#fff'; g.textBaseline='middle';
+    const A=w=>`400 ${w}px "Instrument Serif", Georgia, serif`, B=w=>`italic 400 ${w}px "Instrument Serif", Georgia, serif`;
+    if(narrow){ // phones: "DOUZI" over "Customs"
+      g.textAlign='center';
+      g.font=A(330); g.fillText('DOUZI',W/2,185);
+      g.font=B(300); g.fillText('Customs',W/2,470);
+    } else {   // "DOUZI Customs" on one line, "Customs" in italic
+      g.textAlign='left';
+      g.font=A(210); const wA=g.measureText('DOUZI ').width; g.font=B(210); const wB=g.measureText('Customs').width;
+      const x0=(W-wA-wB)/2;
+      g.font=A(210); g.fillText('DOUZI ',x0,H/2+12); g.font=B(210); g.fillText('Customs',x0+wA,H/2+12);
+    }
     const d=g.getImageData(0,0,W,H).data, out=[];
     for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>120) out.push([(x-W/2)/W*worldW,-(y-H/2)/W*worldW]);
     return out;
@@ -524,7 +534,7 @@ const Intro = (()=>{
     el.classList.remove('off','gone'); document.body.classList.add('lock');
     $('#iCenter').classList.remove('show'); $('#iPct').textContent='000';
     if(!window.THREE){ finish(); return; }
-    try{ await Promise.race([document.fonts.load('330px "Instrument Serif"'), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
+    try{ await Promise.race([Promise.all([document.fonts.load('210px "Instrument Serif"'),document.fonts.load('italic 210px "Instrument Serif"')]), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
     try{
       renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'high-performance'});
     }catch(e){ renderer=null; finish(); return; }
