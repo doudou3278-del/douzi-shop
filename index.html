@@ -120,6 +120,15 @@
   .about .img{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
   .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:18px 0 22px}
   .about p{color:var(--muted);max-width:460px}
+  /* ============ WHAT'S NEXT ============ */
+  .next{border-top:1px solid var(--line)}
+  .next .tagline{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+  .next .tagline b{display:inline-block;margin-top:8px;color:var(--accent);font-weight:500;border:1px solid rgba(217,178,95,.4);border-radius:999px;padding:6px 12px}
+  .next-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+  .next-grid figure{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0d0f;display:flex;flex-direction:column}
+  .next-grid img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .next-grid figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 16px;border-top:1px solid var(--line)}
+  .next p.note{color:var(--muted);max-width:620px;margin-top:28px}
   .specs{display:grid;grid-template-columns:repeat(2,1fr);margin-top:36px;border-top:1px solid var(--line)}
   .drop{margin-top:28px;border:1px solid rgba(217,178,95,.35);background:linear-gradient(180deg,rgba(217,178,95,.08),rgba(217,178,95,.02));border-radius:6px;padding:20px 22px}
   .drop-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
@@ -189,6 +198,7 @@
     .hero-art{max-width:420px}
     .tag{left:12px}
     .about{grid-template-columns:1fr}
+    .next-grid{grid-template-columns:1fr 1fr}.next-grid figure:first-child{grid-column:1/-1}.next .tagline{text-align:left}
     .sheet{grid-template-columns:1fr}
     .contact{text-align:left}
     .prow{grid-template-columns:56px 1fr}
@@ -220,6 +230,7 @@
   <nav>
     <a href="#collection">Shop</a>
     <a href="#about" class="hide-m">Studio</a>
+    <a href="#next" class="hide-m">Next</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -284,6 +295,22 @@
         <div class="drop-date">Dec 25, 2026 · 00:00 China Time (UTC+8)</div>
       </div>
     </div>
+  </section>
+
+  <section class="section next" id="next">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">What's Next</div>
+        <h2>New Jersey.</h2>
+      </div>
+      <div class="tagline">Azur Lane · Custom Minifig<br><b>In development</b></div>
+    </div>
+    <div class="next-grid reveal">
+      <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print · two face options</figcaption></figure>
+      <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair sculpt · front</figcaption></figure>
+      <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair sculpt · side</figcaption></figure>
+    </div>
+    <p class="note reveal">The next figure from the studio. The body print is in testing and the custom hair piece is being sculpted. Release date to be announced — add us on WeChat to hear first.</p>
   </section>
 </main>
 
