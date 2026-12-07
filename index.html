@@ -109,6 +109,8 @@
   .card .ph{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
   .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
   .card .ph img.alt{position:absolute;inset:0;opacity:0}
+  .card .ph img.wide{object-fit:contain;padding:0 10px;box-sizing:border-box;background:#141416}
+  .card .price.soon{color:var(--accent)}
   .card:hover .ph img{transform:scale(1.04)}
   .card:hover .ph img.alt{opacity:1}
   .badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--accent);color:#141414;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:2px;font-weight:500}
@@ -440,24 +442,37 @@ $('#tick').innerHTML = Array(2).fill(
 
 function renderWx(){ document.querySelectorAll('.wx').forEach(e=>e.textContent=settings.wechat||''); }
 function renderChips(){ $('#chips').innerHTML = CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join(''); }
-function visible(){ return products.filter(p=>p.status!=='hidden'); }
+// Upcoming figures shown in the shop before they go on sale (no price / buy link yet).
+const UPCOMING = [
+  {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',
+   description:'Azur Lane New Jersey custom minifigure, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
+   images:['img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']}
+];
+function visible(){
+  const live=products.filter(p=>p.status!=='hidden');
+  const norm=t=>String(t||'').trim().toLowerCase();
+  return live.concat(UPCOMING.filter(u=>!live.some(p=>p.id===u.id||norm(p.title).startsWith(norm(u.title)))));
+}
 function render(){
   const all = visible();
-  let list = all.filter(p => cat==='All' || p.category===cat);
+  let list = all.filter(p => (cat==='All' || p.category===cat) && !p.upcoming);
+  const soon = all.filter(p => (cat==='All' || p.category===cat) && p.upcoming);
   list.sort((a,b)=> sort==='asc' ? a.price-b.price : sort==='desc' ? b.price-a.price : ((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0)));
-  $('#count').textContent = `${all.length} item${all.length===1?'':'s'} available`;
+  const n=all.filter(p=>!p.upcoming).length, ns=all.length-n;
+  $('#count').textContent = `${n} item${n===1?'':'s'} available`+(ns?` · ${ns} coming soon`:'');
+  list = soon.concat(list);
   $('#grid').innerHTML = list.length ? list.map(p=>{
     const im=(p.images||[]).map(safeSrc).filter(Boolean);
-    const badge=[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
+    const badge=p.upcoming?'Coming · '+esc(p.upcoming.replace(/, \d{4}$/,'')):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
     return `<button class="card" data-id="${esc(p.id)}">
       <div class="ph">
         ${badge?`<span class="badge ${/^b/i.test(p.grade||'')?'b':''}">${badge}</span>`:''}
-        ${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy">`:''}
-        ${im[1]?`<img class="alt" src="${esc(im[1])}" alt="" loading="lazy">`:''}
+        ${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`:''}
+        ${im[1]?`<img class="alt" src="${esc(im[1])}" alt="" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`:''}
       </div>
       <div class="meta">
         <div><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3></div>
-        <div class="price">${fmt(p.price)}</div>
+        <div class="price${p.upcoming?' soon':''}">${p.upcoming?esc(p.upcoming):fmt(p.price)}</div>
       </div>
     </button>`}).join('') : `<p class="empty">Nothing here yet — new pieces are on the way.</p>`;
 }
@@ -466,7 +481,7 @@ $('#chips').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'
 $('#sort').addEventListener('change', e=>{ sort=e.target.value; render(); });
 
 function openProduct(id){
-  const p = products.find(x=>x.id===id); if(!p) return;
+  const p = visible().find(x=>x.id===id); if(!p) return;
   const im=(p.images||[]).map(safeSrc).filter(Boolean);
   $('#mCat').textContent=p.category||''; $('#mTitle').textContent=p.title||''; $('#mPrice').textContent=fmt(p.price); $('#mDesc').textContent=p.description||'';
   $('#mRows').innerHTML=[['Condition',p.condition],['Grade',p.grade],['Category',p.category]].filter(r=>r[1]).map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('');
@@ -475,6 +490,7 @@ function openProduct(id){
   b.href=item||weidianLink(settings.xianyu_url)||WEIDIAN_SHOP; b.classList.remove('off');
   b.textContent=item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗';
   $('#mBuyNote').textContent='Secure checkout on Weidian — payment, shipping address and delivery are all handled there.';
+  if(p.upcoming){ $('#mPrice').textContent='Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent='Coming '+p.upcoming.replace(/, \d{4}$/,'')+' on 微店'; $('#mBuyNote').textContent='Orders open '+p.upcoming+', 00:00 China time. Add us on WeChat to hear first.'; }
   const show=i=>{ $('#mImg').src=im[i]||''; $('#mImg').alt=p.title||''; [...$('#mThumbs').children].forEach((t,j)=>t.classList.toggle('on',i===j)); };
   $('#mThumbs').innerHTML=im.map((src,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('');
   $('#mThumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i); };
