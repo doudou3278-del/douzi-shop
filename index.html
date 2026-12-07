@@ -354,6 +354,14 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 const safeSrc = s => (typeof s==='string' && /^(img\/|https:\/\/)/.test(s)) ? s : '';
 const safeLink = s => { const m = typeof s==='string' && s.match(/https:\/\/[^\s"'<>]+/); return m ? m[0] : ''; };
 const WEIDIAN_SHOP = 'https://weidian.com/?userid=1843403327';
+// Weidian item page for each product (matched by product id or title). A Weidian link saved in Merchant login overrides these.
+const WEIDIAN_ITEMS = {
+  'saint-louis-w1': 'https://weidian.com/item.html?itemID=7926459680',
+  'saint louis (wave 1)': 'https://weidian.com/item.html?itemID=7926459680',
+  'saint-louis-b': 'https://weidian.com/item.html?itemID=7926422458',
+  'saint louis (b grade)': 'https://weidian.com/item.html?itemID=7926422458'
+};
+const weidianItem = p => WEIDIAN_ITEMS[p.id] || WEIDIAN_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
 const weidianLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(weidian\.com|vdian\.com|youshop10\.com)\//i.test(u) ? u : ''; };
 const fmt = n => '¥' + (Number(n)||0).toFixed(2);
 
@@ -395,7 +403,7 @@ function openProduct(id){
   const im=(p.images||[]).map(safeSrc).filter(Boolean);
   $('#mCat').textContent=p.category||''; $('#mTitle').textContent=p.title||''; $('#mPrice').textContent=fmt(p.price); $('#mDesc').textContent=p.description||'';
   $('#mRows').innerHTML=[['Condition',p.condition],['Grade',p.grade],['Category',p.category]].filter(r=>r[1]).map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('');
-  const item=weidianLink(p.buy_url);
+  const item=weidianLink(p.buy_url)||weidianItem(p);
   const b=$('#mBuy');
   b.href=item||weidianLink(settings.xianyu_url)||WEIDIAN_SHOP; b.classList.remove('off');
   b.textContent=item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗';
