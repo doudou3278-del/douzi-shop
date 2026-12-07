@@ -171,7 +171,8 @@
   .f-bot button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
   .f-bot button:hover{color:var(--text)}
 
-  .modal{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);padding:clamp(0px,3vw,40px);overflow:auto}
+  /* no inset/clamp/backdrop-filter here: older in-app browsers (WeChat) mis-handle them, which broke scrolling and the close button */
+  .modal{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:50;display:none;background:rgba(8,8,9,.94);padding:32px;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
   .modal.open{display:flex;align-items:flex-start;justify-content:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .modal.open .sheet{margin:auto 0}
   .sheet{position:relative;width:min(1180px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
@@ -196,6 +197,7 @@
   .how .btn.ghost{margin-top:10px}
   .how-note{font-size:12px;color:var(--muted);margin-bottom:16px}
   .how .btn.buy.off{opacity:.45;pointer-events:none}
+  .m-back{display:none;width:100%;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   .close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(11,11,12,.8);border:1px solid var(--line);font-size:18px}
   .close:hover{border-color:var(--text)}
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;transition:.3s;z-index:300;pointer-events:none;max-width:90vw;text-align:center}
@@ -215,7 +217,8 @@
     .about{grid-template-columns:1fr}
     .drop{padding:18px 16px}.cd{gap:6px}.cd div{min-width:0}
     .next{grid-template-columns:minmax(0,1fr)}.next-foot{margin-top:20px}.next-grid{gap:8px}.next-grid figcaption{font-size:9px;padding:8px}.next .tagline{text-align:left}
-    .sheet{grid-template-columns:1fr}.modal .close{position:fixed;top:12px;right:12px;z-index:60}
+    .sheet{grid-template-columns:1fr}.modal{padding:0}.modal .close{position:fixed;top:12px;right:12px;z-index:60;width:46px;height:46px}
+    .m-back{display:block}
     .contact{text-align:left}
     .prow{grid-template-columns:56px 1fr}
     .prow .acts,.prow .st{grid-column:1/-1;justify-content:flex-start}
@@ -380,6 +383,7 @@
         <p class="how-note" id="mBuyNote">Secure checkout on Weidian — payment, shipping address and delivery are all handled there.</p>
         <b>Questions?</b> Message us on WeChat.
         <button class="btn ghost" type="button" data-copy>Copy WeChat ID · <span class="wx"></span></button>
+        <button class="m-back" type="button" id="mBack">← Back to shop</button>
       </div>
     </div>
   </div>
@@ -495,11 +499,15 @@ function openProduct(id){
   const show=i=>{ $('#mImg').src=im[i]||''; $('#mImg').alt=p.title||''; [...$('#mThumbs').children].forEach((t,j)=>t.classList.toggle('on',i===j)); };
   $('#mThumbs').innerHTML=im.map((src,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('');
   $('#mThumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i); };
-  show(0); $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+  show(0); $('#modal').classList.add('open'); $('#modal').scrollTop=0; document.body.style.overflow='hidden';
+  try{ if(!(history.state&&history.state.dz==='modal')) history.pushState({dz:'modal'},''); }catch(e){}
 }
-function closeProduct(){ $('#modal').classList.remove('open'); document.body.style.overflow=''; }
+function hideProduct(){ $('#modal').classList.remove('open'); document.body.style.overflow=''; }
+// Opening a product adds a history step, so the phone's Back button / swipe-back (incl. WeChat) closes it.
+function closeProduct(){ if(history.state&&history.state.dz==='modal'){ history.back(); } else hideProduct(); }
+addEventListener('popstate', hideProduct);
 $('#grid').addEventListener('click', e=>{ const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id); });
-$('#mClose').onclick=closeProduct;
+$('#mClose').onclick=closeProduct; $('#mBack').onclick=closeProduct;
 $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeProduct(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeProduct(); } });
 
