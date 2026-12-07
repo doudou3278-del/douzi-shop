@@ -6,7 +6,8 @@
 <title>DOUZI — Custom Minifigs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
 <style>
   :root{
     --bg:#0b0b0c; --bg2:#121214; --card:#17171a; --line:#26262b;
@@ -329,10 +330,22 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Load outside libraries without letting a slow or blocked network (e.g. mainland China) freeze the page.
+// Each gets a few seconds; if it doesn't arrive, the site carries on without it (no 3D intro / built-in products).
+window.__libs = Promise.all([
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
+].map(src => new Promise(done => {
+  const t = document.createElement('script'); t.src = src; t.async = true;
+  const timer = setTimeout(done, 4000);
+  t.onload = t.onerror = () => { clearTimeout(timer); done(); };
+  document.head.appendChild(t);
+})));
+</script>
 <script src="config.js?v=2"></script>
 <script>
+window.__libs.then(() => {
 /* ================= DATA ================= */
 // Snapshot shown to everyone; live data from the admin replaces it for viewers who can reach the database.
 const FALLBACK = [
@@ -628,10 +641,11 @@ $('#replay').onclick=()=>{ scrollTo({top:0}); Intro.start(); };
     if(!s.error && s.data){ if(s.data.wechat) settings.wechat=s.data.wechat; settings.xianyu_url=s.data.xianyu_url||''; renderWx(); }
   }catch(e){ console.warn('Supabase load failed, showing built-in products',e); }
 })();
+});
 </script>
 <!-- Visit counter: logs one anonymous visit per browser session to Supabase (table: visits) -->
 <script>
-(function logVisit(){
+window.__libs.then(function logVisit(){
   const cfg = window.DOUZI_CONFIG || {};
   if (!window.supabase || !cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes('YOUR-')) return;
   try {
@@ -646,7 +660,7 @@ $('#replay').onclick=()=>{ scrollTo({top:0}); Intro.start(); };
       referrer: document.referrer.slice(0, 500)
     }).then(() => {}, () => {});
   } catch (e) { /* never break the page over analytics */ }
-})();
+});
 </script>
 </body>
 </html>
