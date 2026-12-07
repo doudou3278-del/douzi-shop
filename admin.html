@@ -126,7 +126,7 @@
       <h3 style="font-size:18px;margin-bottom:14px">店铺设置</h3>
       <form id="setForm">
         <div class="field"><label for="wx">微信号（顾客复制的联系方式）</label><input id="wx" maxlength="60"></div>
-        <div class="field"><label for="xy">闲鱼主页链接（商品没填闲鱼链接时，按钮会跳到这里）</label><input id="xy" maxlength="600" placeholder="在闲鱼「我的→个人主页→分享」复制链接，整段粘贴"></div>
+        <div class="field"><label for="xy">微店店铺链接（商品没填微店链接时，购买按钮会跳到这里；留空则用默认店铺）</label><input id="xy" maxlength="600" placeholder="https://weidian.com/?userid=1843403327"></div>
         <button class="btn primary" type="submit">保存设置</button>
       </form>
     </div>
@@ -148,7 +148,7 @@
       <div class="field"><label for="fGrade">等级 Grade（可空）</label><input id="fGrade" maxlength="40" placeholder="A grade"></div>
       <div class="field"><label for="fSort">排序（数字小的在前）</label><input id="fSort" type="number" step="1"></div>
     </div>
-    <div class="field"><label for="fBuy">闲鱼商品链接（在闲鱼点"分享→复制链接"，整段粘贴进来即可）</label><input id="fBuy" maxlength="600" placeholder="【闲鱼】https://m.tb.cn/... 或 https://www.goofish.com/item?id=..."></div>
+    <div class="field"><label for="fBuy">微店商品链接（在微店商品页点"分享→复制链接"，整段粘贴进来即可）</label><input id="fBuy" maxlength="600" placeholder="https://weidian.com/item.html?itemID=..."></div>
     <div class="field"><label for="fDesc">商品描述（英文）</label><textarea id="fDesc" maxlength="3000"></textarea></div>
     <div class="field"><label>商品图片（第一张是封面，用箭头调整顺序）</label>
       <div class="imgs" id="fImgs"></div>
@@ -219,7 +219,7 @@ function renderList(){
   $('#list').innerHTML=products.length?products.map(p=>{const im=(p.images||[])[0];return `
     <div class="row" data-id="${esc(p.id)}">
       ${im?`<img src="${esc(im)}" alt="">`:'<div class="ph"></div>'}
-      <div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.category)} · ${fmt(p.price)}${p.grade?' · '+esc(p.grade):''} · ${p.buy_url?'<span style="color:#7ee2a8">已填闲鱼链接</span>':'<span style="color:#e5a54d">未填闲鱼链接</span>'}</div></div>
+      <div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.category)} · ${fmt(p.price)}${p.grade?' · '+esc(p.grade):''} · ${p.buy_url?'<span style="color:#7ee2a8">已填微店链接</span>':'<span style="color:#e5a54d">未填微店链接</span>'}</div></div>
       <div class="st"><span class="pill ${p.status==='hidden'?'off':'on'}">${p.status==='hidden'?'已下架':'上架中'}</span></div>
       <div class="acts">
         <button class="btn ghost" data-a="edit">编辑</button>
