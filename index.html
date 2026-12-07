@@ -121,14 +121,16 @@
   .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:18px 0 22px}
   .about p{color:var(--muted);max-width:460px}
   /* ============ WHAT'S NEXT ============ */
-  .next{border-top:1px solid var(--line)}
+  .next{}
   .next .tagline{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
   .next .tagline b{display:inline-block;margin-top:8px;color:var(--accent);font-weight:500;border:1px solid rgba(217,178,95,.4);border-radius:999px;padding:6px 12px}
   .next-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
   .next-grid figure{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0d0f;display:flex;flex-direction:column}
   .next-grid img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block}
   .next-grid figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 16px;border-top:1px solid var(--line)}
-  .next p.note{color:var(--muted);max-width:620px;margin-top:28px}
+  .next p.note{color:var(--muted);max-width:520px}
+  .next-foot{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-top:28px}
+  .next-foot .drop{margin-top:0}
   .specs{display:grid;grid-template-columns:repeat(2,1fr);margin-top:36px;border-top:1px solid var(--line)}
   .drop{margin-top:28px;border:1px solid rgba(217,178,95,.35);background:linear-gradient(180deg,rgba(217,178,95,.08),rgba(217,178,95,.02));border-radius:6px;padding:20px 22px}
   .drop-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
@@ -198,7 +200,8 @@
     .hero-art{max-width:420px}
     .tag{left:12px}
     .about{grid-template-columns:1fr}
-    .next-grid{grid-template-columns:1fr 1fr}.next-grid figure:first-child{grid-column:1/-1}.next .tagline{text-align:left}
+    .drop{padding:18px 16px}.cd{gap:6px}.cd div{min-width:0}
+    .next-foot{grid-template-columns:1fr}.next-grid{grid-template-columns:1fr 1fr}.next-grid figure:first-child{grid-column:1/-1}.next .tagline{text-align:left}
     .sheet{grid-template-columns:1fr}
     .contact{text-align:left}
     .prow{grid-template-columns:56px 1fr}
@@ -254,6 +257,34 @@
   </section>
 
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+  <section class="section next" id="next">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">What's Next</div>
+        <h2>New Jersey.</h2>
+      </div>
+      <div class="tagline">Azur Lane · Custom Minifig<br><b>Releasing Jan 3, 2027</b></div>
+    </div>
+    <div class="next-grid reveal">
+      <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print · two face options</figcaption></figure>
+      <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair sculpt · front</figcaption></figure>
+      <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair sculpt · side</figcaption></figure>
+    </div>
+    <div class="next-foot reveal">
+      <p class="note">The next figure from the studio. The body print is in testing and the custom hair piece is being sculpted. Add us on WeChat to hear first when orders open.</p>
+      <div class="drop" id="dropNJ" aria-live="polite">
+        <div class="drop-head"><span class="dot"></span><span class="drop-label">New Jersey releases in</span></div>
+        <div class="cd">
+          <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
+          <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
+          <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
+          <div><b data-u="s">00</b><span>Sec</span></div>
+        </div>
+        <div class="drop-date">Jan 3, 2027 · 00:00 China Time (UTC+8)</div>
+      </div>
+    </div>
+  </section>
+
 
   <section class="section" id="collection">
     <div class="sec-head reveal">
@@ -297,21 +328,6 @@
     </div>
   </section>
 
-  <section class="section next" id="next">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">What's Next</div>
-        <h2>New Jersey.</h2>
-      </div>
-      <div class="tagline">Azur Lane · Custom Minifig<br><b>In development</b></div>
-    </div>
-    <div class="next-grid reveal">
-      <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print · two face options</figcaption></figure>
-      <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair sculpt · front</figcaption></figure>
-      <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair sculpt · side</figcaption></figure>
-    </div>
-    <p class="note reveal">The next figure from the studio. The body print is in testing and the custom hair piece is being sculpted. Release date to be announced — add us on WeChat to hear first.</p>
-  </section>
 </main>
 
 <footer id="contact">
@@ -627,29 +643,32 @@ const Intro = (()=>{
 })();
 $('#replay').onclick=()=>{ scrollTo({top:0}); Intro.start(); };
 
-/* ================= WAVE 1 COUNTDOWN ================= */
-(function countdown(){
-  const DROP = Date.parse('2026-12-25T00:00:00+08:00'); // Dec 25, 00:00 China time
-  const el = $('#drop'); if(!el) return;
+/* ================= COUNTDOWNS ================= */
+function countdown(el, dropISO, onLive){
+  if(!el) return;
+  const DROP = Date.parse(dropISO);
   const cells = {}; el.querySelectorAll('[data-u]').forEach(b=>cells[b.dataset.u]=b);
   const pad = n => String(n).padStart(2,'0');
-  function tick(){
+  (function tick(){
     const ms = DROP - Date.now();
-    if(ms <= 0){
-      el.classList.add('live');
-      $('#dropLabel').textContent = 'Wave 1 is live — now available';
-      $('#heroTag').firstChild.textContent = 'Now available';
-      return;
-    }
+    if(ms <= 0){ el.classList.add('live'); onLive && onLive(); return; }
     const s = Math.floor(ms/1000);
     cells.d.textContent = pad(Math.floor(s/86400));
     cells.h.textContent = pad(Math.floor(s%86400/3600));
     cells.m.textContent = pad(Math.floor(s%3600/60));
     cells.s.textContent = pad(s%60);
     setTimeout(tick, 1000 - (Date.now()%1000));
-  }
-  tick();
-})();
+  })();
+}
+// Wave 1 (Saint Louis): Dec 25, 00:00 China time
+countdown($('#drop'), '2026-12-25T00:00:00+08:00', () => {
+  $('#dropLabel').textContent = 'Wave 1 is live — now available';
+  $('#heroTag').firstChild.textContent = 'Now available';
+});
+// New Jersey: Jan 3, 2027, 00:00 China time
+countdown($('#dropNJ'), '2027-01-03T00:00:00+08:00', () => {
+  $('#dropNJ .drop-label').textContent = 'New Jersey is out now';
+});
 
 /* ================= DATA (Supabase) ================= */
 (async function loadData(){
