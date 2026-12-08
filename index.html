@@ -292,7 +292,7 @@
       <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair sculpt · side</figcaption></figure>
     </div>
     <div class="next-foot reveal">
-      <p class="note">The next figure from the studio. The body print is in testing and the custom hair piece is being sculpted. Add us on WeChat to hear first when orders open.</p>
+      <p class="note">The next figure from the studio. The body print is in testing and the custom hair piece is being sculpted. Follow our 微店 Weidian shop to hear first when orders open.</p>
       <div class="drop" id="dropNJ" aria-live="polite">
         <div class="drop-head"><span class="dot"></span><span class="drop-label">New Jersey releases in</span></div>
         <div class="cd">
@@ -355,9 +355,9 @@
   <div class="f-top">
     <div class="big">DOUZI<br><em>Customs</em></div>
     <div class="contact">
-      To order or ask a question, add us on WeChat
+      To order or ask a question, visit our 微店 Weidian shop
       <br>
-      <button class="id" id="copyId" type="button">WeChat ID · <span class="wx"></span> <span aria-hidden="true">⧉</span></button>
+      <a class="id" id="shopLink" href="https://weidian.com/?userid=1843403327" target="_blank" rel="noopener">微店 Weidian <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="f-bot">
@@ -385,8 +385,7 @@
       <div class="how">
         <a class="btn primary buy" id="mBuy" href="#" target="_blank" rel="noopener">Buy on 微店 Weidian ↗</a>
         <p class="how-note" id="mBuyNote">Secure checkout on Weidian — payment, shipping address and delivery are all handled there.</p>
-        <b>Questions?</b> Message us on WeChat.
-        <button class="btn ghost" type="button" data-copy>Copy WeChat ID · <span class="wx"></span></button>
+        <b>Questions?</b> Message us on 微店 Weidian.
         <button class="m-back" type="button" id="mBack">← Back to shop</button>
       </div>
     </div>
@@ -425,7 +424,7 @@ const FALLBACK = [
 ];
 const CATS = ['All','Minifigs','Accessories','Other'];
 let products = FALLBACK.slice();
-let settings = {wechat:'DamonZhu3278'};
+let settings = {};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -449,7 +448,6 @@ $('#tick').innerHTML = Array(2).fill(
   ['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis · Wave 1','Designed by Douzi','Crafted with Precision and Care']
   .map(t=>`<span>${t}</span><i>✦</i>`).join('')).join('');
 
-function renderWx(){ document.querySelectorAll('.wx').forEach(e=>e.textContent=settings.wechat||''); }
 function renderChips(){ $('#chips').innerHTML = CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join(''); }
 // Upcoming figures shown in the shop before they go on sale (no price / buy link yet).
 const UPCOMING = [
@@ -485,7 +483,7 @@ function render(){
       </div>
     </button>`}).join('') : `<p class="empty">Nothing here yet — new pieces are on the way.</p>`;
 }
-renderChips(); render(); renderWx();
+renderChips(); render();
 $('#chips').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'); if(!b) return; cat=b.dataset.cat; renderChips(); render(); });
 $('#sort').addEventListener('change', e=>{ sort=e.target.value; render(); });
 
@@ -499,7 +497,7 @@ function openProduct(id){
   b.href=item||weidianLink(settings.xianyu_url)||WEIDIAN_SHOP; b.classList.remove('off');
   b.textContent=item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗';
   $('#mBuyNote').textContent='Secure checkout on Weidian — payment, shipping address and delivery are all handled there.';
-  if(p.upcoming){ $('#mPrice').textContent='Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent='Coming '+p.upcoming.replace(/, \d{4}$/,'')+' on 微店'; $('#mBuyNote').textContent='Orders open '+p.upcoming+', 00:00 China time. Add us on WeChat to hear first.'; }
+  if(p.upcoming){ $('#mPrice').textContent='Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent='Coming '+p.upcoming.replace(/, \d{4}$/,'')+' on 微店'; $('#mBuyNote').textContent='Orders open '+p.upcoming+', 00:00 China time. Follow us on Weidian to hear first.'; }
   const show=i=>{ $('#mImg').src=im[i]||''; $('#mImg').alt=p.title||''; [...$('#mThumbs').children].forEach((t,j)=>t.classList.toggle('on',i===j)); };
   $('#mThumbs').innerHTML=im.map((src,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('');
   $('#mThumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i); };
@@ -516,8 +514,6 @@ $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeProduc
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeProduct(); } });
 
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
-async function copyId(){ const id=settings.wechat||''; try{ await navigator.clipboard.writeText(id); toast('WeChat ID copied: '+id); }catch(e){ toast('WeChat ID: '+id); } }
-$('#copyId').onclick=copyId; document.querySelector('[data-copy]').onclick=copyId;
 
 let io;
 function startReveals(){
@@ -734,7 +730,7 @@ countdown($('#dropNJ'), '2027-01-03T00:00:00+08:00', () => {
       products=p.data.map(r=>({...r,price:Number(r.price),updated:Date.parse(r.updated_at)||0,images:Array.isArray(r.images)?r.images:[]}));
       render();
     }
-    if(!s.error && s.data){ if(s.data.wechat) settings.wechat=s.data.wechat; settings.xianyu_url=s.data.xianyu_url||''; renderWx(); }
+    if(!s.error && s.data){ settings.xianyu_url=s.data.xianyu_url||''; }
   }catch(e){ console.warn('Supabase load failed, showing built-in products',e); }
 })();
 });
