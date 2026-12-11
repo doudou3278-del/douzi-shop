@@ -453,8 +453,13 @@ function renderChips(){ $('#chips').innerHTML = CATS.map(c=>`<button class="chip
 const UPCOMING = [
   {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',
    description:'Azur Lane New Jersey custom minifigure, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
-   images:['img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']}
+   images:['img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']},
+  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'TBA',
+   description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Release date to be announced.',
+   images:['img/raffaello-print.jpg']}
 ];
+// Short label for an upcoming date ('Jan 3, 2027' -> 'Jan 3'; 'TBA' -> 'Soon').
+const soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/, \d{4}$/,'');
 function visible(){
   const live=products.filter(p=>p.status!=='hidden');
   const norm=t=>String(t||'').trim().toLowerCase();
@@ -470,7 +475,7 @@ function render(){
   list = soon.concat(list);
   $('#grid').innerHTML = list.length ? list.map(p=>{
     const im=(p.images||[]).map(safeSrc).filter(Boolean);
-    const badge=p.upcoming?'Coming · '+esc(p.upcoming.replace(/, \d{4}$/,'')):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
+    const badge=p.upcoming?'Coming · '+esc(soonShort(p.upcoming)):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
     return `<button class="card" data-id="${esc(p.id)}">
       <div class="ph">
         ${badge?`<span class="badge ${/^b/i.test(p.grade||'')?'b':''}">${badge}</span>`:''}
@@ -479,7 +484,7 @@ function render(){
       </div>
       <div class="meta">
         <div><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3></div>
-        <div class="price${p.upcoming?' soon':''}">${p.upcoming?esc(p.upcoming):fmt(p.price)}</div>
+        <div class="price${p.upcoming?' soon':''}">${p.upcoming?(/^tba$/i.test(p.upcoming)?'Date TBA':esc(p.upcoming)):fmt(p.price)}</div>
       </div>
     </button>`}).join('') : `<p class="empty">Nothing here yet — new pieces are on the way.</p>`;
 }
@@ -497,7 +502,7 @@ function openProduct(id){
   b.href=item||weidianLink(settings.xianyu_url)||WEIDIAN_SHOP; b.classList.remove('off');
   b.textContent=item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗';
   $('#mBuyNote').textContent='Secure checkout on Weidian — payment, shipping address and delivery are all handled there.';
-  if(p.upcoming){ $('#mPrice').textContent='Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent='Coming '+p.upcoming.replace(/, \d{4}$/,'')+' on 微店'; $('#mBuyNote').textContent='Orders open '+p.upcoming+', 00:00 China time. Follow us on Weidian to hear first.'; }
+  if(p.upcoming){ const tba=/^tba$/i.test(p.upcoming); $('#mPrice').textContent=tba?'Release date TBA':'Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent=tba?'Coming soon on 微店':'Coming '+soonShort(p.upcoming)+' on 微店'; $('#mBuyNote').textContent=tba?'Release date to be announced. Follow us on Weidian to hear first.':'Orders open '+p.upcoming+', 00:00 China time. Follow us on Weidian to hear first.'; }
   const show=i=>{ $('#mImg').src=im[i]||''; $('#mImg').alt=p.title||''; [...$('#mThumbs').children].forEach((t,j)=>t.classList.toggle('on',i===j)); };
   $('#mThumbs').innerHTML=im.map((src,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('');
   $('#mThumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i); };
