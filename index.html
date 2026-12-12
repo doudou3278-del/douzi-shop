@@ -79,11 +79,10 @@
   .btn.danger{border:1px solid rgba(229,72,77,.4);color:#ff8a8d}
   .btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
   .btn:disabled{opacity:.45;pointer-events:none}
-  .hero-art{position:relative;aspect-ratio:4/5;max-height:66vh;justify-self:center;width:100%;max-width:440px}
+  .hero-art{position:relative;aspect-ratio:4/5;max-height:66vh;justify-self:center;width:100%;max-width:440px;margin-bottom:92px}
   .hero-art .frame{position:absolute;inset:0;border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.6)}
   .hero-art .frame img{width:100%;height:100%;object-fit:cover}
   .tag{position:absolute;left:-18px;bottom:44px;background:var(--bg2);border:1px solid var(--line);padding:14px 18px;border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-  .hero-art{margin-bottom:92px}
   .up-next{position:absolute;left:0;right:0;top:calc(100% + 18px);display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;color:var(--text);transition:border-color .2s}
   .up-next:hover{border-color:var(--accent)}
   .up-next img{width:52px;height:52px;object-fit:cover;border-radius:3px;flex:none}
@@ -109,10 +108,11 @@
   .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
   select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
-  .card{cursor:pointer;text-align:left;display:block;width:100%}
+  .card{cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
   .card .ph{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
   .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
   .card .ph img.alt{position:absolute;inset:0;opacity:0}
+  .card .ph img.sheet{object-position:43% 50%}
   .card .ph img.wide{object-fit:contain;padding:0 10px;box-sizing:border-box;background:#141416}
   .card .price.soon{color:var(--accent)}
   .card:hover .ph img{transform:scale(1.04)}
@@ -130,23 +130,29 @@
   .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:18px 0 22px}
   .about p{color:var(--muted);max-width:460px}
   /* ============ WHAT'S NEXT ============ */
-  .next{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(40px,5vw,64px)}
-  .next{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:40px;align-items:start}
-  .next .sec-head{margin-bottom:24px;grid-column:1/-1}
-  .next .sec-head h2{font-size:clamp(30px,3.4vw,46px)}
-  .next .tagline{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
-  .next .tagline b{display:inline-block;margin-top:8px;color:var(--accent);font-weight:500;border:1px solid rgba(217,178,95,.4);border-radius:999px;padding:6px 12px}
-  .next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
-  .next-grid figure{margin:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#0d0d0f;display:flex;flex-direction:column}
-  .next-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-  .next-grid figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-top:1px solid var(--line)}
-  .next p.note{color:var(--muted);max-width:520px}
-  .next-foot{display:flex;flex-direction:column;gap:20px}
-  .next-foot .drop{margin-top:0;padding:14px 18px}
-  .next-foot .cd{margin:8px 0 6px}
-  .next-foot .cd b{font-size:34px}
-  .next-foot .cd i{font-size:28px}
-  .next-foot .cd div{min-width:44px}
+  .next{border-top:1px solid var(--line)}
+  .nx-list{display:flex;flex-direction:column;gap:28px}
+  .nx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2)}
+  .nx-gal{display:flex;flex-direction:column;justify-content:center;background:#0d0d0f;border-right:1px solid var(--line)}
+  .nx-gal.gray{background:#6f6f6f}
+  .nx-main{display:block;width:100%;aspect-ratio:2576/990;object-fit:contain;background:#6f6f6f}
+  .nx-main.light{background:#fff}
+  .nx-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+  .nx-thumbs figure{margin:0;border-right:1px solid var(--line)}
+  .nx-thumbs figure:last-child{border-right:0}
+  .nx-thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .nx-thumbs figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
+  .nx-body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px}
+  .nx-no{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .nx-body h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1}
+  .nx-body p{color:var(--muted);font-size:15px}
+  .nx-body .drop{margin-top:auto;padding:16px 18px}
+  .nx-body .cd{margin:10px 0 6px}
+  .nx-body .cd b{font-size:clamp(30px,3vw,40px)}
+  .nx-body .cd i{font-size:clamp(24px,2.4vw,32px)}
+  .nx-body .cd div{min-width:44px}
+  .nx-body .btn{align-self:flex-start}
+  .drop.tba .drop-head .dot{animation:none}
   .specs{display:grid;grid-template-columns:repeat(2,1fr);margin-top:36px;border-top:1px solid var(--line)}
   .drop{margin-top:28px;border:1px solid rgba(217,178,95,.35);background:linear-gradient(180deg,rgba(217,178,95,.08),rgba(217,178,95,.02));border-radius:6px;padding:20px 22px}
   .drop-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
@@ -220,14 +226,10 @@
     .tag{left:12px}
     .about{grid-template-columns:1fr}
     .drop{padding:18px 16px}.cd{gap:6px}.cd div{min-width:0}
-    .next{grid-template-columns:minmax(0,1fr)}.next-foot{margin-top:20px}.next-grid{gap:8px}.next-grid figcaption{font-size:9px;padding:8px}.next .tagline{text-align:left}
+    .nx{grid-template-columns:1fr}.nx-gal{border-right:0;border-bottom:1px solid var(--line)}.nx-thumbs figcaption{font-size:9px;padding:7px 8px}
     .sheet{grid-template-columns:1fr}.modal{padding:0}.modal .close{position:fixed;top:12px;right:12px;z-index:60;width:46px;height:46px}
     .m-back{display:block}
     .contact{text-align:left}
-    .prow{grid-template-columns:56px 1fr}
-    .prow .acts,.prow .st{grid-column:1/-1;justify-content:flex-start}
-    .row3{grid-template-columns:1fr}
-    .stats{grid-template-columns:1fr 1fr 1fr}
     .i-tr{display:none}
   }
   @media (prefers-reduced-motion:reduce){.ticker div{animation:none}.reveal{opacity:1;transform:none}#intro .grain{animation:none}}
@@ -252,8 +254,8 @@
   <a href="#top" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
   <nav>
     <a href="#collection">Shop</a>
-    <a href="#about" class="hide-m">Studio</a>
     <a href="#next" class="hide-m">Next</a>
+    <a href="#about" class="hide-m">Studio</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -278,34 +280,6 @@
   </section>
 
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-  <section class="section next" id="next">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">What's Next</div>
-        <h2>New Jersey.</h2>
-      </div>
-      <div class="tagline">Azur Lane · Custom Minifig<br><b>Releasing Jan 3, 2027</b></div>
-    </div>
-    <div class="next-grid reveal">
-      <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print · two face options</figcaption></figure>
-      <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair sculpt · front</figcaption></figure>
-      <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair sculpt · side</figcaption></figure>
-    </div>
-    <div class="next-foot reveal">
-      <p class="note">The next figure from the studio. The body print is in testing and the custom hair piece is being sculpted. Follow our 微店 Weidian shop to hear first when orders open.</p>
-      <div class="drop" id="dropNJ" aria-live="polite">
-        <div class="drop-head"><span class="dot"></span><span class="drop-label">New Jersey releases in</span></div>
-        <div class="cd">
-          <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
-          <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
-          <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
-          <div><b data-u="s">00</b><span>Sec</span></div>
-        </div>
-        <div class="drop-date">Jan 3, 2027 · 00:00 China Time (UTC+8)</div>
-      </div>
-    </div>
-  </section>
-
 
   <section class="section" id="collection">
     <div class="sec-head reveal">
@@ -324,6 +298,60 @@
       </select>
     </div>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section next" id="next">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">What's Next</div>
+        <h2>Coming soon.</h2>
+      </div>
+      <div class="count">Two new figures · January 2027</div>
+    </div>
+    <div class="nx-list">
+      <article class="nx reveal">
+        <div class="nx-gal">
+          <img class="nx-main light" src="img/nj-design.jpg" alt="New Jersey print design, all six sides" loading="lazy">
+          <div class="nx-thumbs">
+            <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print</figcaption></figure>
+            <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair · front</figcaption></figure>
+            <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair · side</figcaption></figure>
+          </div>
+        </div>
+        <div class="nx-body">
+          <div class="nx-no">No. 002 · Azur Lane</div>
+          <h3>New Jersey</h3>
+          <p>Bunny outfit, printed on all six sides, with a custom sculpted hair piece. The body print is in testing and the hair is being sculpted.</p>
+          <button class="btn ghost sm" type="button" data-open="new-jersey">View details →</button>
+          <div class="drop" id="dropNJ" aria-live="polite">
+            <div class="drop-head"><span class="dot"></span><span class="drop-label">Releases in</span></div>
+            <div class="cd">
+              <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
+              <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
+              <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
+              <div><b data-u="s">00</b><span>Sec</span></div>
+            </div>
+            <div class="drop-date">Jan 3, 2027 · 00:00 China Time (UTC+8)</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="nx reveal">
+        <div class="nx-gal gray">
+          <img class="nx-main" src="img/raffaello-print.jpg" alt="Raffaello print design, all six sides" loading="lazy">
+        </div>
+        <div class="nx-body">
+          <div class="nx-no">No. 003 · Azur Lane</div>
+          <h3>Raffaello</h3>
+          <p>Gold eyes, white puffed sleeves with red ribbon crosses, a black leotard with gold trim, Italian tricolor details and white thigh-high boots, printed on all six sides.</p>
+          <button class="btn ghost sm" type="button" data-open="raffaello">View details →</button>
+          <div class="drop tba">
+            <div class="drop-head"><span class="dot"></span><span>Expected mid-January 2027</span></div>
+            <div class="drop-date">Exact date to be announced · follow our 微店 Weidian shop</div>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="section about" id="about">
@@ -419,7 +447,7 @@ const FALLBACK = [
    images:['img/card.jpg','img/front.jpg','img/side.jpg','img/front2.jpg','img/box.jpg'],updated:1794442711160},
   {id:'saint-louis-b',title:'Saint Louis (B Grade)',
    description:'B-grade printed minifigure, designed by Douzi. B grade means some details may be slightly distorted or blurred, or have small alignment issues, but overall the flaws are negligible.',
-   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'hidden',
+   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'active',
    images:['img/box.jpg','img/front.jpg'],updated:1794442089984}
 ];
 const CATS = ['All','Minifigs','Accessories','Other'];
@@ -445,7 +473,7 @@ const fmt = n => '¥' + (Number(n)||0).toFixed(2);
 /* ================= STOREFRONT ================= */
 let cat='All', sort='new';
 $('#tick').innerHTML = Array(2).fill(
-  ['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis · Wave 1','Designed by Douzi','Crafted with Precision and Care']
+  ['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis · Wave 1','New Jersey · Jan 3','Raffaello · Mid-January','Designed by Douzi']
   .map(t=>`<span>${t}</span><i>✦</i>`).join('')).join('');
 
 function renderChips(){ $('#chips').innerHTML = CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join(''); }
@@ -453,18 +481,16 @@ function renderChips(){ $('#chips').innerHTML = CATS.map(c=>`<button class="chip
 const UPCOMING = [
   {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',
    description:'Azur Lane New Jersey custom minifigure, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
-   images:['img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']},
-  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'TBA',
-   description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Release date to be announced.',
+   images:['img/nj-design.jpg','img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']},
+  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,
+   description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
    images:['img/raffaello-print.jpg']}
 ];
 // Short label for an upcoming date ('Jan 3, 2027' -> 'Jan 3'; 'TBA' -> 'Soon').
-const soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/, \d{4}$/,'');
-// Products taken off the shop (matched by id or title), even if the database still lists them as active.
-const DELISTED = ['saint-louis-b','saint louis (b grade)'];
+const soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/,? \d{4}$/,'');
 function visible(){
   const norm=t=>String(t||'').trim().toLowerCase();
-  const live=products.filter(p=>p.status!=='hidden' && !DELISTED.includes(p.id) && !DELISTED.includes(norm(p.title)));
+  const live=products.filter(p=>p.status!=='hidden');
   return live.concat(UPCOMING.filter(u=>!live.some(p=>p.id===u.id||norm(p.title).startsWith(norm(u.title)))));
 }
 function render(){
@@ -474,14 +500,14 @@ function render(){
   list.sort((a,b)=> sort==='asc' ? a.price-b.price : sort==='desc' ? b.price-a.price : ((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0)));
   const n=all.filter(p=>!p.upcoming).length, ns=all.length-n;
   $('#count').textContent = `${n} item${n===1?'':'s'} available`+(ns?` · ${ns} coming soon`:'');
-  list = soon.concat(list);
+  list = list.concat(soon);
   $('#grid').innerHTML = list.length ? list.map(p=>{
     const im=(p.images||[]).map(safeSrc).filter(Boolean);
     const badge=p.upcoming?'Coming · '+esc(soonShort(p.upcoming)):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
     return `<button class="card" data-id="${esc(p.id)}">
       <div class="ph">
         ${badge?`<span class="badge ${/^b/i.test(p.grade||'')?'b':''}">${badge}</span>`:''}
-        ${im[0]?`<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`:''}
+        ${im[0]?(p.upcoming?`<img class="sheet" src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy">`:`<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`):''}
         ${im[1]?`<img class="alt" src="${esc(im[1])}" alt="" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`:''}
       </div>
       <div class="meta">
@@ -504,7 +530,7 @@ function openProduct(id){
   b.href=item||weidianLink(settings.xianyu_url)||WEIDIAN_SHOP; b.classList.remove('off');
   b.textContent=item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗';
   $('#mBuyNote').textContent='Secure checkout on Weidian — payment, shipping address and delivery are all handled there.';
-  if(p.upcoming){ const tba=/^tba$/i.test(p.upcoming); $('#mPrice').textContent=tba?'Release date TBA':'Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent=tba?'Coming soon on 微店':'Coming '+soonShort(p.upcoming)+' on 微店'; $('#mBuyNote').textContent=tba?'Release date to be announced. Follow us on Weidian to hear first.':'Orders open '+p.upcoming+', 00:00 China time. Follow us on Weidian to hear first.'; }
+  if(p.upcoming){ const tba=/^tba$/i.test(p.upcoming)||p.approx; $('#mPrice').textContent=p.approx?'Expected '+p.upcoming:tba?'Release date TBA':'Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent=tba?'Coming soon on 微店':'Coming '+soonShort(p.upcoming)+' on 微店'; $('#mBuyNote').textContent=tba?'Exact date to be announced. Follow us on Weidian to hear first.':'Orders open '+p.upcoming+', 00:00 China time. Follow us on Weidian to hear first.'; }
   const show=i=>{ $('#mImg').src=im[i]||''; $('#mImg').alt=p.title||''; [...$('#mThumbs').children].forEach((t,j)=>t.classList.toggle('on',i===j)); };
   $('#mThumbs').innerHTML=im.map((src,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('');
   $('#mThumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i); };
@@ -516,6 +542,7 @@ function hideProduct(){ $('#modal').classList.remove('open'); document.body.styl
 function closeProduct(){ if(history.state&&history.state.dz==='modal'){ history.back(); } else hideProduct(); }
 addEventListener('popstate', hideProduct);
 $('#grid').addEventListener('click', e=>{ const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id); });
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.open)));
 $('#mClose').onclick=closeProduct; $('#mBack').onclick=closeProduct;
 $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeProduct(); });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeProduct(); } });
@@ -720,7 +747,7 @@ countdown($('#drop'), '2026-12-25T00:00:00+08:00', () => {
 });
 // New Jersey: Jan 3, 2027, 00:00 China time
 countdown($('#dropNJ'), '2027-01-03T00:00:00+08:00', () => {
-  $('#dropNJ .drop-label').textContent = 'New Jersey is out now';
+  $('#dropNJ .drop-label').textContent = 'Out now — available in the shop';
 });
 
 /* ================= DATA (Supabase) ================= */
