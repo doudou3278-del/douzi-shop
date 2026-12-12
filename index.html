@@ -419,7 +419,7 @@ const FALLBACK = [
    images:['img/card.jpg','img/front.jpg','img/side.jpg','img/front2.jpg','img/box.jpg'],updated:1794442711160},
   {id:'saint-louis-b',title:'Saint Louis (B Grade)',
    description:'B-grade printed minifigure, designed by Douzi. B grade means some details may be slightly distorted or blurred, or have small alignment issues, but overall the flaws are negligible.',
-   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'active',
+   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'hidden',
    images:['img/box.jpg','img/front.jpg'],updated:1794442089984}
 ];
 const CATS = ['All','Minifigs','Accessories','Other'];
@@ -460,9 +460,11 @@ const UPCOMING = [
 ];
 // Short label for an upcoming date ('Jan 3, 2027' -> 'Jan 3'; 'TBA' -> 'Soon').
 const soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/, \d{4}$/,'');
+// Products taken off the shop (matched by id or title), even if the database still lists them as active.
+const DELISTED = ['saint-louis-b','saint louis (b grade)'];
 function visible(){
-  const live=products.filter(p=>p.status!=='hidden');
   const norm=t=>String(t||'').trim().toLowerCase();
+  const live=products.filter(p=>p.status!=='hidden' && !DELISTED.includes(p.id) && !DELISTED.includes(norm(p.title)));
   return live.concat(UPCOMING.filter(u=>!live.some(p=>p.id===u.id||norm(p.title).startsWith(norm(u.title)))));
 }
 function render(){
