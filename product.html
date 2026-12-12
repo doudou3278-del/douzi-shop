@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — DOUZI Customs</title>
+<meta name="description" content="DOUZI custom minifigure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
+  <nav>
+    <a href="shop.html" class="on" aria-current="page">Shop</a>
+    <a href="coming-soon.html">Coming Soon</a>
+    <a href="studio.html">Studio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div id="pd"><p class="notfound">Loading…</p></div>
+
+  <section class="section" id="related" style="border-top:1px solid var(--line);display:none">
+    <div class="sec-head">
+      <div><div class="eyebrow">Keep browsing</div><h2>You may also like.</h2></div>
+      <a class="link-arrow" href="shop.html">Shop all →</a>
+    </div>
+    <div class="grid" id="relGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div class="big">DOUZI<br><em>Customs</em></div>
+    <div class="contact">
+      Orders go through our 微店 Weidian shop. For questions, email us
+      <br>
+      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2026 Douzi Custom Minifigs</span>
+    <div class="f-links">
+      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
+    </div>
+    <span>Crafted with precision and care</span>
+  </div>
+</footer>
+
+<script src="config.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
+<script>
+const $=DZ.$, esc=DZ.esc;
+const id=new URLSearchParams(location.search).get('id')||'';
+let shown='';
+function render(){
+  const p=DZ.find(id);
+  if(!p){ if(!DZ.loaded||shown) return; $('#pd').innerHTML='<div class="notfound"><p>This figure couldn’t be found.</p><p style="margin-top:18px"><a class="link-arrow" href="shop.html">Back to the shop →</a></p></div>'; shown='x'; return; }
+  const key=JSON.stringify(p); if(key===shown) return; shown=key;
+  document.title=p.title+' — DOUZI Customs';
+  const im=(p.images||[]).map(DZ.safeSrc).filter(Boolean);
+  const item=DZ.weidianLink(p.buy_url)||DZ.weidianItem(p);
+  let price=DZ.fmt(p.price), buy, note;
+  if(p.upcoming){
+    const tba=/^tba$/i.test(p.upcoming)||p.approx;
+    price=p.approx?'Expected '+p.upcoming:tba?'Release date TBA':'Releases '+p.upcoming;
+    buy=`<a class="btn primary buy off">${tba?'Coming soon on 微店':'Coming '+esc(DZ.soonShort(p.upcoming))+' on 微店'}</a>`;
+    note=tba?'Exact date to be announced. Follow us on Weidian to hear first.':'Orders open '+esc(p.upcoming)+', 00:00 China time. Follow us on Weidian to hear first.';
+  } else {
+    buy=`<a class="btn primary buy" href="${esc(item||DZ.weidianLink(DZ.settings.xianyu_url)||DZ.WEIDIAN_SHOP)}" target="_blank" rel="noopener">${item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗'}</a>`;
+    note='Secure checkout on Weidian — payment, shipping address and delivery are all handled there.';
+  }
+  const rows=[['Status',p.upcoming?'Coming soon':'Available'],['Condition',p.condition],['Grade',p.grade],['Category',p.category],['Printing','All six sides']].filter(r=>r[1]);
+  $('#pd').innerHTML=`<div style="padding:28px clamp(20px,4vw,56px) 0" class="crumbs"><a href="index.html">Home</a><i>/</i><a href="${p.upcoming?'coming-soon.html':'shop.html'}">${p.upcoming?'Coming Soon':'Shop'}</a><i>/</i>${esc(p.title)}</div>
+  <div class="pd">
+    <div class="pd-gal">
+      <div class="pd-main"><img id="mImg" src="${esc(im[0]||'')}" alt="${esc(p.title)}"></div>
+      ${im.length>1?`<div class="pd-thumbs" id="thumbs">${im.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Image ${i+1}"><img src="${esc(s)}" alt=""></button>`).join('')}</div>`:''}
+    </div>
+    <div class="pd-info">
+      <div class="eyebrow">${esc(p.category||'')}${p.no?' · No. '+esc(p.no):''}</div>
+      <h1>${esc(p.title)}</h1>
+      <div class="price">${esc(price)}</div>
+      <p class="desc">${esc(p.description||'')}</p>
+      <div class="rows">${rows.map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>
+      <div class="how">
+        ${buy}
+        <p class="how-note">${note}</p>
+        <b>Questions?</b> See the <a href="faq.html" style="text-decoration:underline">FAQ</a> or email <a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a>.
+      </div>
+      <div class="pd-pack"><img src="img/zip-bag.jpg" alt=""><div><b>Packed with care</b>Ships in a labeled display case and a DOUZI zip bag.</div></div>
+    </div>
+  </div>`;
+  const th=$('#thumbs'); if(th) th.onclick=e=>{ const b=e.target.closest('[data-i]'); if(!b) return; $('#mImg').src=im[+b.dataset.i]; [...th.children].forEach(c=>c.classList.toggle('on',c===b)); };
+  const rel=DZ.visible().filter(x=>x.id!==p.id).slice(0,4);
+  $('#related').style.display=rel.length?'':'none'; $('#relGrid').innerHTML=rel.map(DZ.card).join('');
+}
+DZ.onData(render);
+</script>
+</body>
+</html>

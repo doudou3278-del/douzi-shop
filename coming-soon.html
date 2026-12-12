@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming Soon — DOUZI Customs</title>
+<meta name="description" content="Upcoming DOUZI custom minifigures: New Jersey and Raffaello.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
+  <nav>
+    <a href="shop.html">Shop</a>
+    <a href="coming-soon.html" class="on" aria-current="page">Coming Soon</a>
+    <a href="studio.html">Studio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="crumbs"><a href="index.html">Home</a><i>/</i>Coming Soon</div>
+    <div class="eyebrow" style="margin-top:22px">What's Next</div>
+    <h1>Coming soon.</h1>
+    <p>Two new figures arrive in January 2027. Follow our 微店 Weidian shop to hear first when orders open.</p>
+  </section>
+  <section class="section next" style="border-top:0">
+    <div class="nx-list">
+      <article class="nx reveal">
+        <div class="nx-gal">
+          <img class="nx-main light" src="img/nj-design.jpg" alt="New Jersey print design, all six sides">
+          <div class="nx-thumbs">
+            <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print</figcaption></figure>
+            <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair · front</figcaption></figure>
+            <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair · side</figcaption></figure>
+          </div>
+        </div>
+        <div class="nx-body">
+          <div class="nx-no">No. 002 · Azur Lane</div>
+          <h3>New Jersey</h3>
+          <p>Bunny outfit, printed on all six sides, with a custom sculpted hair piece. The body print is in testing and the hair is being sculpted.</p>
+          <a class="btn ghost sm" href="product.html?id=new-jersey">View details →</a>
+          <div class="drop" id="dropNJ" aria-live="polite">
+            <div class="drop-head"><span class="dot"></span><span class="drop-label">Releases in</span></div>
+            <div class="cd">
+              <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
+              <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
+              <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
+              <div><b data-u="s">00</b><span>Sec</span></div>
+            </div>
+            <div class="drop-date">Jan 3, 2027 · 00:00 China Time (UTC+8)</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="nx reveal">
+        <div class="nx-gal gray">
+          <img class="nx-main" src="img/raffaello-print.jpg" alt="Raffaello print design, all six sides">
+        </div>
+        <div class="nx-body">
+          <div class="nx-no">No. 003 · Azur Lane</div>
+          <h3>Raffaello</h3>
+          <p>Gold eyes, white puffed sleeves with red ribbon crosses, a black leotard with gold trim, Italian tricolor details and white thigh-high boots, printed on all six sides.</p>
+          <a class="btn ghost sm" href="product.html?id=raffaello">View details →</a>
+          <div class="drop tba">
+            <div class="drop-head"><span class="dot"></span><span>Expected mid-January 2027</span></div>
+            <div class="drop-date">Exact date to be announced · follow our 微店 Weidian shop</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div class="big">DOUZI<br><em>Customs</em></div>
+    <div class="contact">
+      Orders go through our 微店 Weidian shop. For questions, email us
+      <br>
+      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2026 Douzi Custom Minifigs</span>
+    <div class="f-links">
+      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
+    </div>
+    <span>Crafted with precision and care</span>
+  </div>
+</footer>
+
+<script src="config.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
+<script>
+DZ.countdown(DZ.$('#dropNJ'), DZ.DROPS.newJersey, ()=>{ DZ.$('#dropNJ .drop-label').textContent='Out now — available in the shop'; });
+</script>
+</body>
+</html>

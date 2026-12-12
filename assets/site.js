@@ -1,0 +1,159 @@
+/* DOUZI Customs — shared code for every page (products, cards, countdowns, data loading). */
+(function(){
+const DZ = window.DZ = {};
+
+/* ---------- outside libraries: never let a slow network (e.g. mainland China) freeze the page ---------- */
+DZ.loadScripts = srcs => Promise.all(srcs.map(src => new Promise(done => {
+  const t = document.createElement('script'); t.src = src; t.async = true;
+  const timer = setTimeout(done, 4000);
+  t.onload = t.onerror = () => { clearTimeout(timer); done(); };
+  document.head.appendChild(t);
+})));
+DZ.libs = DZ.loadScripts(['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2']);
+
+/* ---------- built-in products: shown to everyone; live data from the admin replaces them when reachable ---------- */
+DZ.FALLBACK = [
+  {id:'saint-louis-w1',title:'Saint Louis (Wave 1)',
+   description:'Saint Louis minifigure, crafted with precision and care and printed on all six sides. Wave 1 includes two hair pieces, one of them an exclusive hair piece with an ahoge.',
+   price:268,category:'Minifigs',condition:'New',grade:'A grade',status:'active',
+   images:['img/card.jpg','img/front.jpg','img/side.jpg','img/front2.jpg','img/box.jpg'],updated:1794442711160},
+  {id:'saint-louis-b',title:'Saint Louis (B Grade)',
+   description:'B-grade printed minifigure, designed by Douzi. B grade means some details may be slightly distorted or blurred, or have small alignment issues, but overall the flaws are negligible.',
+   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'active',
+   images:['img/box.jpg','img/front.jpg'],updated:1794442089984}
+];
+// Upcoming figures, shown before they go on sale (no price / buy link yet).
+DZ.UPCOMING = [
+  {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',no:'002',
+   description:'Azur Lane New Jersey custom minifigure in her bunny outfit, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
+   images:['img/nj-design.jpg','img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']},
+  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
+   description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
+   images:['img/raffaello-print.jpg']}
+];
+DZ.CATS = ['All','Minifigs','Accessories','Other'];
+DZ.products = DZ.FALLBACK.slice();
+DZ.settings = {};
+
+/* ---------- helpers ---------- */
+const $ = DZ.$ = s => document.querySelector(s);
+const esc = DZ.esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+DZ.safeSrc = s => (typeof s==='string' && /^(img\/|https:\/\/)/.test(s)) ? s : '';
+const safeLink = s => { const m = typeof s==='string' && s.match(/https:\/\/[^\s"'<>]+/); return m ? m[0] : ''; };
+DZ.fmt = n => '¥' + (Number(n)||0).toFixed(2);
+DZ.WEIDIAN_SHOP = 'https://weidian.com/?userid=1843403327';
+// Weidian item page for each product (matched by id or title). A Weidian link saved in Merchant login overrides these.
+const WEIDIAN_ITEMS = {
+  'saint-louis-w1': 'https://weidian.com/item.html?itemID=7926459680',
+  'saint louis (wave 1)': 'https://weidian.com/item.html?itemID=7926459680',
+  'saint-louis-b': 'https://weidian.com/item.html?itemID=7926422458',
+  'saint louis (b grade)': 'https://weidian.com/item.html?itemID=7926422458'
+};
+DZ.weidianItem = p => WEIDIAN_ITEMS[p.id] || WEIDIAN_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
+DZ.weidianLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(weidian\.com|vdian\.com|youshop10\.com)\//i.test(u) ? u : ''; };
+DZ.soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/,? \d{4}$/,'');
+DZ.link = p => 'product.html?id=' + encodeURIComponent(p.id);
+
+// Products on sale plus upcoming figures that aren't in the database yet.
+DZ.visible = () => {
+  const norm=t=>String(t||'').trim().toLowerCase();
+  const live=DZ.products.filter(p=>p.status!=='hidden');
+  return live.concat(DZ.UPCOMING.filter(u=>!live.some(p=>p.id===u.id||norm(p.title).startsWith(norm(u.title)))));
+};
+DZ.find = id => {
+  const all=DZ.visible(), norm=t=>String(t||'').trim().toLowerCase();
+  const hit=all.find(p=>String(p.id)===String(id)); if(hit) return hit;
+  // a link made from a built-in product still works once the live data (with its own ids) has loaded
+  const fb=DZ.FALLBACK.find(f=>f.id===id);
+  return fb ? (all.find(p=>norm(p.title)===norm(fb.title)) || fb) : undefined;
+};
+
+// One product card (links to its own page).
+DZ.card = p => {
+  const im=(p.images||[]).map(DZ.safeSrc).filter(Boolean);
+  const badge=p.upcoming?'Coming · '+esc(DZ.soonShort(p.upcoming)):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
+  const first = !im[0] ? '' : p.upcoming
+    ? `<img class="sheet" src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy">`
+    : `<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`;
+  return `<a class="card" href="${DZ.link(p)}">
+    <div class="ph">
+      ${badge?`<span class="badge ${/^b/i.test(p.grade||'')?'b':''}">${badge}</span>`:''}
+      ${first}
+      ${im[1]?`<img class="alt" src="${esc(im[1])}" alt="" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`:''}
+    </div>
+    <div class="meta">
+      <div><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3></div>
+      <div class="price${p.upcoming?' soon':''}">${p.upcoming?(/^tba$/i.test(p.upcoming)?'Date TBA':esc(p.upcoming)):DZ.fmt(p.price)}</div>
+    </div>
+  </a>`;
+};
+
+/* ---------- live data (Supabase) ---------- */
+const listeners = [];
+DZ.onData = fn => { listeners.push(fn); fn(); };
+DZ.libs.then(async () => {
+  const cfg=window.DOUZI_CONFIG||{};
+  if(!window.supabase||!cfg.SUPABASE_URL||cfg.SUPABASE_URL.includes('YOUR-')){ DZ.loaded=true; listeners.forEach(fn=>fn()); return; } // keep built-in products
+  try{
+    const sb=DZ.sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
+    const [p,s]=await Promise.all([
+      sb.from('products').select('*').eq('status','active').order('sort',{ascending:true}).order('updated_at',{ascending:false}),
+      sb.from('settings').select('*').eq('id',1).maybeSingle()
+    ]);
+    if(!s.error && s.data){ DZ.settings.xianyu_url=s.data.xianyu_url||''; }
+    if(!p.error && Array.isArray(p.data)){
+      DZ.products=p.data.map(r=>({...r,price:Number(r.price),updated:Date.parse(r.updated_at)||0,images:Array.isArray(r.images)?r.images:[]}));
+    }
+  }catch(e){ console.warn('Supabase load failed, showing built-in products',e); }
+  DZ.loaded=true; listeners.forEach(fn=>fn());
+  logVisit();
+});
+
+/* ---------- visit counter: one anonymous visit per browser session (table: visits) ---------- */
+function logVisit(){
+  try{
+    if(!DZ.sb || sessionStorage.getItem('douzi_logged')) return;
+    sessionStorage.setItem('douzi_logged','1');
+    let vid=localStorage.getItem('douzi_vid');
+    if(!vid){ vid=crypto.randomUUID(); localStorage.setItem('douzi_vid',vid); }
+    DZ.sb.from('visits').insert({visitor_id:vid,path:location.pathname.slice(0,200),referrer:document.referrer.slice(0,500)}).then(()=>{},()=>{});
+  }catch(e){ /* never break the page over analytics */ }
+}
+
+/* ---------- countdown boxes ---------- */
+DZ.countdown = (el, dropISO, onLive) => {
+  if(!el) return;
+  const DROP=Date.parse(dropISO), cells={};
+  el.querySelectorAll('[data-u]').forEach(b=>cells[b.dataset.u]=b);
+  const pad=n=>String(n).padStart(2,'0');
+  (function tick(){
+    const ms=DROP-Date.now();
+    if(ms<=0){ el.classList.add('live'); onLive&&onLive(); return; }
+    const s=Math.floor(ms/1000);
+    cells.d.textContent=pad(Math.floor(s/86400)); cells.h.textContent=pad(Math.floor(s%86400/3600));
+    cells.m.textContent=pad(Math.floor(s%3600/60)); cells.s.textContent=pad(s%60);
+    setTimeout(tick,1000-(Date.now()%1000));
+  })();
+};
+DZ.DROPS = { wave1:'2026-12-25T00:00:00+08:00', newJersey:'2027-01-03T00:00:00+08:00' };
+
+/* ---------- scroll reveals ---------- */
+let io;
+DZ.startReveals = () => {
+  if(io) return;
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); return; }
+  io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+};
+DZ.observe = root => { if(io) root.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el)); };
+
+/* ---------- ticker ---------- */
+DZ.ticker = () => {
+  const t=$('#tick'); if(!t) return;
+  t.innerHTML=Array(2).fill(['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis · Wave 1','New Jersey · Jan 3','Raffaello · Mid-January','Designed by Douzi']
+    .map(x=>`<span>${x}</span><i>✦</i>`).join('')).join('');
+};
+
+// Pages other than the home page start their reveals right away (home waits for the intro).
+document.addEventListener('DOMContentLoaded',()=>{ DZ.ticker(); if(!document.getElementById('intro')) DZ.startReveals(); });
+})();

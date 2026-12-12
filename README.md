@@ -4,11 +4,16 @@
 
 | 文件 | 作用 |
 |---|---|
-| `index.html` | 商店首页（入场动画 + 商品 + 联系方式） |
+| `index.html` | 首页（入场动画、新品、即将推出、工作室、常见问题） |
+| `shop.html` | 全部商品（分类筛选、排序） |
+| `product.html` | 单个商品页（`product.html?id=商品ID`），图片、详情、微店购买按钮 |
+| `coming-soon.html` | 即将推出（新泽西倒计时、拉斐尔） |
+| `studio.html` / `faq.html` / `contact.html` | 工作室介绍 / 常见问题 / 联系方式 |
+| `assets/` | 所有页面共用的样式 `site.css` 和代码 `site.js`（商品数据、微店链接、倒计时） |
 | `admin.html` | 商家后台（登录后管理商品、图片、微信号） |
 | `config.js` | 填写你的 Supabase 地址和公开密钥 |
 | `setup.sql` | 一次性建好数据库、权限和图片存储 |
-| `img/` | 现在两件商品的图片 |
+| `img/` | 网站用到的图片 |
 
 整体结构：**GitHub** 存代码 → **GitHub Pages** 或 **Cloudflare Pages** 把它变成公开网站 → **Supabase** 存商品数据和图片。三者都有免费额度，小店基本不花钱。
 

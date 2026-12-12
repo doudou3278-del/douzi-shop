@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop — DOUZI Customs</title>
+<meta name="description" content="Shop DOUZI custom minifigures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
+  <nav>
+    <a href="shop.html" class="on" aria-current="page">Shop</a>
+    <a href="coming-soon.html">Coming Soon</a>
+    <a href="studio.html">Studio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="crumbs"><a href="index.html">Home</a><i>/</i>Shop</div>
+    <div class="eyebrow" style="margin-top:22px">The Collection</div>
+    <h1>Shop all.</h1>
+    <p>Every DOUZI figure on sale, plus the ones coming soon. Tap a figure for photos, details and the Weidian buy link.</p>
+  </section>
+  <section class="section" style="padding-top:36px">
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div style="display:flex;gap:16px;align-items:center"><span class="count" id="count"></span>
+      <select id="sort" aria-label="Sort products">
+        <option value="new">Newest</option>
+        <option value="asc">Price: Low to High</option>
+        <option value="desc">Price: High to Low</option>
+      </select></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div class="big">DOUZI<br><em>Customs</em></div>
+    <div class="contact">
+      Orders go through our 微店 Weidian shop. For questions, email us
+      <br>
+      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2026 Douzi Custom Minifigs</span>
+    <div class="f-links">
+      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
+    </div>
+    <span>Crafted with precision and care</span>
+  </div>
+</footer>
+
+<script src="config.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
+<script>
+let cat='All', sort='new';
+const $=DZ.$;
+function renderChips(){ $('#chips').innerHTML=DZ.CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join(''); }
+function render(){
+  const all=DZ.visible().filter(p=>cat==='All'||p.category===cat);
+  let list=all.filter(p=>!p.upcoming); const soon=all.filter(p=>p.upcoming);
+  list.sort((a,b)=> sort==='asc'?a.price-b.price : sort==='desc'?b.price-a.price : ((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0)));
+  $('#count').textContent=`${list.length} available`+(soon.length?` · ${soon.length} coming soon`:'');
+  list=list.concat(soon);
+  $('#grid').innerHTML=list.length?list.map(DZ.card).join(''):'<p class="empty">Nothing here yet — new pieces are on the way.</p>';
+}
+renderChips(); DZ.onData(render);
+$('#chips').addEventListener('click',e=>{ const b=e.target.closest('[data-cat]'); if(!b) return; cat=b.dataset.cat; renderChips(); render(); });
+$('#sort').addEventListener('change',e=>{ sort=e.target.value; render(); });
+</script>
+</body>
+</html>

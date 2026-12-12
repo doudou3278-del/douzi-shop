@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — DOUZI Customs</title>
+<meta name="description" content="About the DOUZI Customs minifigure studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
+  <nav>
+    <a href="shop.html">Shop</a>
+    <a href="coming-soon.html">Coming Soon</a>
+    <a href="studio.html" class="on" aria-current="page">Studio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="crumbs"><a href="index.html">Home</a><i>/</i>Studio</div>
+    <div class="eyebrow" style="margin-top:22px">The Studio</div>
+    <h1>Small batches.<br>Every side printed.</h1>
+    <p>DOUZI Customs is an independent minifigure and collectibles studio. Each figure is designed in-house, printed on all six sides and checked by hand.</p>
+  </section>
+  <section class="section about" style="border-top:0">
+    <div class="about-imgs reveal">
+      <figure class="img"><img src="img/box.jpg" alt="Saint Louis minifigure next to its custom-labeled case" loading="lazy"><figcaption>Labeled display case</figcaption></figure>
+      <figure class="img"><img src="img/zip-bag.jpg" alt="Two clear zip bags printed with the black DOUZI Customs bean logo" loading="lazy"><figcaption>DOUZI zip bag · 4 × 6 cm</figcaption></figure>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Saint Louis · Wave 1</div>
+      <h2>Our first figure.</h2>
+      <p>Saint Louis was the first DOUZI figure: printed on all six sides, with two hair pieces in Wave 1, one of them an exclusive hair piece with an ahoge.</p>
+      <div class="specs">
+        <div><b>6</b><span>Printed sides</span></div>
+        <div><b>2</b><span>Hair pieces</span></div>
+      </div>
+      <div class="drop" id="drop" aria-live="polite">
+        <div class="drop-head"><span class="dot"></span><span id="dropLabel">Wave 1 drops in</span></div>
+        <div class="cd">
+              <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
+              <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
+              <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
+              <div><b data-u="s">00</b><span>Sec</span></div>
+            </div>
+        <div class="drop-date">Dec 25, 2026 · 00:00 China Time (UTC+8)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="sec-head reveal"><div><div class="eyebrow">How a figure is made</div><h2>From sketch to case.</h2></div></div>
+    <div class="steps reveal">
+      <div><span>01</span><b>Design</b><p>Every side of the figure is drawn in-house as a flat print sheet: face, torso, arms and legs.</p></div>
+      <div><span>02</span><b>Test print</b><p>Test figures are printed and compared side by side before a wave is approved.</p></div>
+      <div><span>03</span><b>Sculpt</b><p>Some figures get a custom hair piece, sculpted for that character.</p></div>
+      <div><span>04</span><b>Check &amp; pack</b><p>Each figure is checked by hand and packed in a labeled case and zip bag.</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="sec-head reveal"><div><div class="eyebrow">Print grades</div><h2>A grade &amp; B grade.</h2></div></div>
+    <div class="grades reveal">
+      <div class="grade"><span class="badge">A grade</span><h3>Full quality</h3><p>The finished print as designed, with clean lines and correct alignment on every side.</p></div>
+      <div class="grade"><span class="badge b">B grade</span><h3>Small flaws, lower price</h3><p>The same design, but some details may be slightly distorted or blurred, or slightly out of alignment. The flaws are minor and hard to see at a glance.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div class="big">DOUZI<br><em>Customs</em></div>
+    <div class="contact">
+      Orders go through our 微店 Weidian shop. For questions, email us
+      <br>
+      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+    </div>
+  </div>
+  <div class="f-bot">
+    <span>© 2026 Douzi Custom Minifigs</span>
+    <div class="f-links">
+      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
+    </div>
+    <span>Crafted with precision and care</span>
+  </div>
+</footer>
+
+<script src="config.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
+<script>
+DZ.countdown(DZ.$('#drop'), DZ.DROPS.wave1, ()=>{ DZ.$('#dropLabel').textContent='Wave 1 is live — now available'; });
+</script>
+</body>
+</html>

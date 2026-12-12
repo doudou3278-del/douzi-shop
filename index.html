@@ -3,245 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOUZI — Custom Minifigs</title>
+<title>DOUZI Customs — Custom Minifigs</title>
+<meta name="description" content="Original custom minifigures, designed and printed on all six sides in small batches by DOUZI Customs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<style>
-  :root{
-    --bg:#0b0b0c; --bg2:#121214; --card:#17171a; --line:#26262b;
-    --text:#f2efe8; --muted:#8d8a84; --accent:#d9b25f; --accent2:#3b5bdb; --danger:#e5484d;
-    --serif:'Instrument Serif', Georgia, serif;
-    --sans:'Inter', system-ui, sans-serif;
-    --mono:'JetBrains Mono', ui-monospace, monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5}
-  body.lock{overflow:hidden}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-  input,textarea,select{font:inherit;color:inherit}
-
-  /* ============ INTRO ============ */
-  #intro{position:fixed;inset:0;z-index:100;background:#050506;transition:opacity 1.1s ease;cursor:pointer}
-  #intro.gone{opacity:0;pointer-events:none}
-  #intro.off{display:none}
-  #intro canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
-  #intro .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75) 100%)}
-  #intro .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(4) infinite}
-  @keyframes grain{25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-2%,-3%)}}
-  .i-ui{position:absolute;inset:0;pointer-events:none;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,239,232,.7)}
-  .i-ui > *{position:absolute}
-  .i-tl{top:28px;left:32px}
-  .i-tr{top:28px;right:32px;text-align:right}
-  .i-bl{bottom:28px;left:32px}
-  .i-bl b{font-weight:400;color:var(--accent);margin-left:10px}
-  .i-br{bottom:22px;right:26px;pointer-events:auto;padding:8px 10px;border:1px solid rgba(242,239,232,.2);border-radius:999px;font:inherit;color:inherit;letter-spacing:inherit}
-  .i-br:hover{border-color:var(--text);color:var(--text)}
-  .i-center{left:0;right:0;top:63%;text-align:center;opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s ease}
-  .i-center.show{opacity:1;transform:none}
-  .i-center p{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.01em;font-size:clamp(20px,2.4vw,30px);color:var(--text)}
-  .i-center span{display:inline-block;margin-top:22px;animation:blink 1.6s ease-in-out infinite}
-  @keyframes blink{50%{opacity:.3}}
-
-  /* ============ NAV ============ */
-  .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-       padding:18px clamp(20px,4vw,56px);background:rgba(11,11,12,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:baseline;gap:12px}
-  .brand b{font-family:var(--mono);font-weight:500;letter-spacing:.32em;font-size:15px}
-  .brand span{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:17px}
-  .nav nav{display:flex;gap:28px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .nav nav a:hover{color:var(--text)}
-  .admin-link{display:none;color:var(--accent)!important;border:1px solid rgba(217,178,95,.4);padding:6px 12px;border-radius:999px}
-  body.can-edit .admin-link{display:inline-block}
-
-  /* ============ HERO ============ */
-  .hero{position:relative;min-height:calc(100vh - 62px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
-        gap:clamp(24px,4vw,64px);padding:clamp(40px,6vw,88px) clamp(20px,4vw,56px);overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-        background:radial-gradient(60% 70% at 78% 45%,rgba(217,178,95,.13),transparent 70%),
-                   radial-gradient(40% 50% at 10% 90%,rgba(59,91,219,.10),transparent 70%)}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
-  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
-  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,8.4vw,132px);line-height:.92;letter-spacing:-.02em;margin:26px 0 30px}
-  .hero h1 em{color:var(--accent)}
-  .hero p.lede{color:var(--muted);max-width:430px;font-size:16px}
-  .cta{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
-  .btn.primary{background:var(--text);color:var(--bg)}
-  .btn.primary:hover{background:var(--accent)}
-  .btn.ghost{border:1px solid var(--line);color:var(--text)}
-  .btn.ghost:hover{border-color:var(--text)}
-  .btn.sm{padding:9px 16px;font-size:11px}
-  .btn.danger{border:1px solid rgba(229,72,77,.4);color:#ff8a8d}
-  .btn.danger:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
-  .btn:disabled{opacity:.45;pointer-events:none}
-  .hero-art{position:relative;aspect-ratio:4/5;max-height:66vh;justify-self:center;width:100%;max-width:440px;margin-bottom:92px}
-  .hero-art .frame{position:absolute;inset:0;border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px rgba(0,0,0,.6)}
-  .hero-art .frame img{width:100%;height:100%;object-fit:cover}
-  .tag{position:absolute;left:-18px;bottom:44px;background:var(--bg2);border:1px solid var(--line);padding:14px 18px;border-radius:4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-  .up-next{position:absolute;left:0;right:0;top:calc(100% + 18px);display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;color:var(--text);transition:border-color .2s}
-  .up-next:hover{border-color:var(--accent)}
-  .up-next img{width:52px;height:52px;object-fit:cover;border-radius:3px;flex:none}
-  .up-next .t{flex:1;min-width:0;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-  .up-next .t strong{display:block;font-family:var(--serif);font-size:20px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--text);margin-top:2px}
-  .up-next .arr{font-family:var(--mono);font-size:16px;color:var(--muted)}
-  .tag strong{display:block;font-family:var(--serif);font-size:24px;letter-spacing:0;text-transform:none;font-weight:400;margin-top:4px}
-  .num{position:absolute;top:-14px;right:-10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted)}
-
-  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--bg2)}
-  .ticker div{display:inline-block;padding:18px 0;animation:scroll 34s linear infinite;font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-  .ticker i{font-style:normal;color:var(--accent);margin:0 26px}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-
-  .section{padding:clamp(64px,9vw,120px) clamp(20px,4vw,56px)}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-  .sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,76px);line-height:1;margin-top:14px}
-  .count{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.12em}
-  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:36px}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:.2s}
-  .chip:hover{color:var(--text);border-color:#3a3a40}
-  .chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
-  select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
-  .card{cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
-  .card .ph{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-  .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
-  .card .ph img.alt{position:absolute;inset:0;opacity:0}
-  .card .ph img.sheet{object-position:43% 50%}
-  .card .ph img.wide{object-fit:contain;padding:0 10px;box-sizing:border-box;background:#141416}
-  .card .price.soon{color:var(--accent)}
-  .card:hover .ph img{transform:scale(1.04)}
-  .card:hover .ph img.alt{opacity:1}
-  .badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--accent);color:#141414;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:2px;font-weight:500}
-  .badge.b{background:var(--text)}
-  .card .meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-top:16px}
-  .card .cat{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .card h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin-top:6px}
-  .card .price{font-family:var(--mono);font-size:14px;white-space:nowrap;padding-top:18px}
-  .empty{color:var(--muted);font-family:var(--mono);font-size:13px;padding:40px 0}
-
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;border-top:1px solid var(--line)}
-  .about .img{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
-  .about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-  .about .img{margin:0;background:var(--bg2)}
-  .about .img img{width:100%;aspect-ratio:1/1;object-fit:cover}
-  .about .img figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
-  .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:18px 0 22px}
-  .about p{color:var(--muted);max-width:460px}
-  /* ============ WHAT'S NEXT ============ */
-  .next{border-top:1px solid var(--line)}
-  .nx-list{display:flex;flex-direction:column;gap:28px}
-  .nx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg2)}
-  .nx-gal{display:flex;flex-direction:column;justify-content:center;background:#0d0d0f;border-right:1px solid var(--line)}
-  .nx-gal.gray{background:#6f6f6f}
-  .nx-main{display:block;width:100%;aspect-ratio:2576/990;object-fit:contain;background:#6f6f6f}
-  .nx-main.light{background:#fff}
-  .nx-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-  .nx-thumbs figure{margin:0;border-right:1px solid var(--line)}
-  .nx-thumbs figure:last-child{border-right:0}
-  .nx-thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover}
-  .nx-thumbs figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
-  .nx-body{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px}
-  .nx-no{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-  .nx-body h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1}
-  .nx-body p{color:var(--muted);font-size:15px}
-  .nx-body .drop{margin-top:auto;padding:16px 18px}
-  .nx-body .cd{margin:10px 0 6px}
-  .nx-body .cd b{font-size:clamp(30px,3vw,40px)}
-  .nx-body .cd i{font-size:clamp(24px,2.4vw,32px)}
-  .nx-body .cd div{min-width:44px}
-  .nx-body .btn{align-self:flex-start}
-  .drop.tba .drop-head .dot{animation:none}
-  .specs{display:grid;grid-template-columns:repeat(2,1fr);margin-top:36px;border-top:1px solid var(--line)}
-  .drop{margin-top:28px;border:1px solid rgba(217,178,95,.35);background:linear-gradient(180deg,rgba(217,178,95,.08),rgba(217,178,95,.02));border-radius:6px;padding:20px 22px}
-  .drop-head{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-  .drop .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(217,178,95,.6);animation:ping 1.8s ease-out infinite}
-  @keyframes ping{70%{box-shadow:0 0 0 9px rgba(217,178,95,0)}100%{box-shadow:0 0 0 0 rgba(217,178,95,0)}}
-  .cd{display:flex;align-items:flex-start;gap:10px;margin:14px 0 10px}
-  .cd div{min-width:58px}
-  .cd b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,58px);line-height:1;font-variant-numeric:tabular-nums}
-  .cd span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  .cd i{font-style:normal;font-family:var(--serif);font-size:clamp(32px,3.4vw,44px);line-height:1.1;color:var(--muted)}
-  .drop-date{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
-  .drop.live .cd{display:none}
-  .drop.live .drop-head{font-size:13px}
-  .specs div{padding:18px 0}
-  .specs b{display:block;font-family:var(--serif);font-weight:400;font-size:34px}
-  .specs span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-
-  footer{border-top:1px solid var(--line);padding:56px clamp(20px,4vw,56px) 32px}
-  .f-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
-  .f-top .big{font-family:var(--serif);font-size:clamp(48px,9vw,140px);line-height:.85;letter-spacing:-.02em}
-  .f-top .big em{color:var(--accent)}
-  .contact{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);text-align:right}
-  .contact .id{display:inline-flex;align-items:center;gap:10px;margin-top:10px;color:var(--text);font-size:14px;border:1px solid var(--line);border-radius:999px;padding:10px 16px}
-  .contact .id:hover{border-color:var(--text)}
-  .f-bot{display:flex;justify-content:space-between;margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;gap:16px;flex-wrap:wrap;align-items:center}
-  .f-bot button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
-  .f-bot button:hover{color:var(--text)}
-
-  /* no inset/clamp/backdrop-filter here: older in-app browsers (WeChat) mis-handle them, which broke scrolling and the close button */
-  .modal{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;z-index:50;display:none;background:rgba(8,8,9,.94);padding:32px;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-  .modal.open{display:flex;align-items:flex-start;justify-content:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .modal.open .sheet{margin:auto 0}
-  .sheet{position:relative;width:min(1180px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden}
-  .gal{background:#000;display:flex;flex-direction:column}
-  .gal .main{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#0e0e10}
-  .gal .main img{width:100%;height:100%;object-fit:contain}
-  .thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;background:var(--bg2);border-top:1px solid var(--line)}
-  .thumbs button{flex:0 0 64px;height:64px;border-radius:3px;overflow:hidden;border:1px solid var(--line);opacity:.5;transition:.2s}
-  .thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--accent)}
-  .thumbs img{width:100%;height:100%;object-fit:cover}
-  .info{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column}
-  .info h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4vw,54px);line-height:1;margin:16px 0 18px}
-  .info .price{font-family:var(--mono);font-size:22px}
-  .info .desc{color:#bdb9b1;margin:26px 0;font-size:15px;white-space:pre-line}
-  .rows{border-top:1px solid var(--line);margin-bottom:28px}
-  .rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;letter-spacing:.08em}
-  .rows span{color:var(--muted);text-transform:uppercase;letter-spacing:.16em;font-size:11px}
-  .how{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;font-size:14px;color:#cfcbc3;margin-top:auto}
-  .how b{color:var(--text)}
-  .how .btn{margin-top:14px;width:100%;justify-content:center}
-  .how .btn.buy{margin:0 0 10px}
-  .how .btn.ghost{margin-top:10px}
-  .how-note{font-size:12px;color:var(--muted);margin-bottom:16px}
-  .how .btn.buy.off{opacity:.45;pointer-events:none}
-  .m-back{display:none;width:100%;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;background:rgba(11,11,12,.8);border:1px solid var(--line);font-size:18px}
-  .close:hover{border-color:var(--text)}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:12px 20px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;transition:.3s;z-index:300;pointer-events:none;max-width:90vw;text-align:center}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .hero .reveal:nth-child(2){transition-delay:.15s}
-
-  @media (max-width:860px){
-    .nav nav{gap:16px}
-    .nav nav a.hide-m{display:none}
-    .brand span{display:none}
-    .hero{grid-template-columns:1fr;min-height:auto}
-    .hero-art{max-width:320px}
-    .tag{left:12px}
-    .about{grid-template-columns:1fr}
-    .drop{padding:18px 16px}.cd{gap:6px}.cd div{min-width:0}
-    .nx{grid-template-columns:1fr}.nx-gal{border-right:0;border-bottom:1px solid var(--line)}.nx-thumbs figcaption{font-size:9px;padding:7px 8px}
-    .sheet{grid-template-columns:1fr}.modal{padding:0}.modal .close{position:fixed;top:12px;right:12px;z-index:60;width:46px;height:46px}
-    .m-back{display:block}
-    .contact{text-align:left}
-    .i-tr{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){.ticker div{animation:none}.reveal{opacity:1;transform:none}#intro .grain{animation:none}}
-</style>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/intro.css?v=3">
 </head>
 <body class="lock">
-
-<!-- ============ INTRO ============ -->
 <div id="intro" aria-label="Intro animation. Click to enter the shop.">
   <div class="vig"></div>
   <div class="grain"></div>
@@ -253,14 +24,14 @@
     <button class="i-br" id="iSkip" type="button">Skip intro →</button>
   </div>
 </div>
-
 <header class="nav">
-  <a href="#top" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
+  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
   <nav>
-    <a href="#collection">Shop</a>
-    <a href="#next" class="hide-m">Next</a>
-    <a href="#about" class="hide-m">Studio</a>
-    <a href="#contact">Contact</a>
+    <a href="shop.html">Shop</a>
+    <a href="coming-soon.html">Coming Soon</a>
+    <a href="studio.html">Studio</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
   </nav>
 </header>
 
@@ -271,94 +42,52 @@
       <h1>Crafted with <em>precision</em> and care.</h1>
       <p class="lede">Original custom minifigures, designed and printed in small batches by Douzi. Every figure is checked by hand before it ships.</p>
       <div class="cta">
-        <a class="btn primary" href="#collection">Shop the collection →</a>
-        <a class="btn ghost" href="#contact">Contact us</a>
+        <a class="btn primary" href="shop.html">Shop the collection →</a>
+        <a class="btn ghost" href="coming-soon.html">What's next</a>
       </div>
     </div>
     <div class="hero-art reveal">
       <div class="frame"><img src="img/front.jpg" alt="Saint Louis custom minifigure on a display base"></div>
       <span class="num">No. 001 / Wave 1</span>
       <div class="tag" id="heroTag">Wave 1 · Dec 25<strong>Saint Louis</strong></div>
-      <a class="up-next" href="#next"><img src="img/nj-print.jpg" alt=""><span class="t">Up next · Jan 3<strong>New Jersey</strong></span><span class="arr">→</span></a>
+      <a class="up-next" href="coming-soon.html"><img src="img/nj-print.jpg" alt=""><span class="t">Up next · Jan 3<strong>New Jersey</strong></span><span class="arr">→</span></a>
     </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
-  <section class="section" id="collection">
+  <section class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="eyebrow">The Collection</div>
-        <h2>Find your next favorite.</h2>
+        <div class="eyebrow">Available Now</div>
+        <h2>New releases.</h2>
       </div>
-      <div class="count" id="count"></div>
+      <a class="link-arrow" href="shop.html">View all products →</a>
     </div>
-    <div class="toolbar">
-      <div class="chips" id="chips"></div>
-      <select id="sort" aria-label="Sort products">
-        <option value="new">Newest</option>
-        <option value="asc">Price: Low to High</option>
-        <option value="desc">Price: High to Low</option>
-      </select>
-    </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="homeGrid"></div>
   </section>
 
-  <section class="section next" id="next">
+  <div class="pillars reveal">
+    <div><div class="k">01 · Print</div><h3>Every side printed.</h3><p>Front, back, sides, arms and legs are all UV printed, so the figure looks finished from every angle.</p></div>
+    <div><div class="k">02 · Batch</div><h3>Small batches.</h3><p>Each figure is made in short waves and checked by hand before it ships.</p></div>
+    <div><div class="k">03 · Pack</div><h3>Packed with care.</h3><p>A labeled display case and a DOUZI zip bag for every figure.</p></div>
+  </div>
+
+  <section class="section">
     <div class="sec-head reveal">
       <div>
-        <div class="eyebrow">What's Next</div>
-        <h2>Coming soon.</h2>
+        <div class="eyebrow">Coming Soon</div>
+        <h2>On the workbench.</h2>
       </div>
-      <div class="count">Two new figures · January 2027</div>
+      <a class="link-arrow" href="coming-soon.html">See all upcoming →</a>
     </div>
-    <div class="nx-list">
-      <article class="nx reveal">
-        <div class="nx-gal">
-          <img class="nx-main light" src="img/nj-design.jpg" alt="New Jersey print design, all six sides" loading="lazy">
-          <div class="nx-thumbs">
-            <figure><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures with different face expressions" loading="lazy"><figcaption>Test print</figcaption></figure>
-            <figure><img src="img/nj-sculpt-front.jpg" alt="Front view of the New Jersey hair sculpt with bunny ears" loading="lazy"><figcaption>Hair · front</figcaption></figure>
-            <figure><img src="img/nj-sculpt-side.jpg" alt="Side view of the New Jersey hair sculpt with long ponytail" loading="lazy"><figcaption>Hair · side</figcaption></figure>
-          </div>
-        </div>
-        <div class="nx-body">
-          <div class="nx-no">No. 002 · Azur Lane</div>
-          <h3>New Jersey</h3>
-          <p>Bunny outfit, printed on all six sides, with a custom sculpted hair piece. The body print is in testing and the hair is being sculpted.</p>
-          <button class="btn ghost sm" type="button" data-open="new-jersey">View details →</button>
-          <div class="drop" id="dropNJ" aria-live="polite">
-            <div class="drop-head"><span class="dot"></span><span class="drop-label">Releases in</span></div>
-            <div class="cd">
-              <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
-              <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
-              <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
-              <div><b data-u="s">00</b><span>Sec</span></div>
-            </div>
-            <div class="drop-date">Jan 3, 2027 · 00:00 China Time (UTC+8)</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="nx reveal">
-        <div class="nx-gal gray">
-          <img class="nx-main" src="img/raffaello-print.jpg" alt="Raffaello print design, all six sides" loading="lazy">
-        </div>
-        <div class="nx-body">
-          <div class="nx-no">No. 003 · Azur Lane</div>
-          <h3>Raffaello</h3>
-          <p>Gold eyes, white puffed sleeves with red ribbon crosses, a black leotard with gold trim, Italian tricolor details and white thigh-high boots, printed on all six sides.</p>
-          <button class="btn ghost sm" type="button" data-open="raffaello">View details →</button>
-          <div class="drop tba">
-            <div class="drop-head"><span class="dot"></span><span>Expected mid-January 2027</span></div>
-            <div class="drop-date">Exact date to be announced · follow our 微店 Weidian shop</div>
-          </div>
-        </div>
-      </article>
+    <div class="soon-grid reveal">
+      <a class="soon-card" href="product.html?id=new-jersey"><img class="light" src="img/nj-design.jpg" alt="New Jersey print design" loading="lazy"><div class="b"><div><div class="nx-no">No. 002 · Azur Lane</div><h3>New Jersey</h3></div><div class="d">Jan 3, 2027</div></div></a>
+      <a class="soon-card" href="product.html?id=raffaello"><img src="img/raffaello-print.jpg" alt="Raffaello print design" loading="lazy"><div class="b"><div><div class="nx-no">No. 003 · Azur Lane</div><h3>Raffaello</h3></div><div class="d">Mid-January 2027</div></div></a>
     </div>
   </section>
 
-  <section class="section about" id="about">
+  <section class="section about">
     <div class="about-imgs reveal">
       <figure class="img"><img src="img/box.jpg" alt="Saint Louis minifigure next to its custom-labeled case" loading="lazy"><figcaption>Labeled display case</figcaption></figure>
       <figure class="img"><img src="img/zip-bag.jpg" alt="Two clear zip bags printed with the black DOUZI Customs bean logo" loading="lazy"><figcaption>DOUZI zip bag · 4 × 6 cm</figcaption></figure>
@@ -367,202 +96,57 @@
       <div class="eyebrow">The Studio</div>
       <h2>Small batches.<br>Every side printed.</h2>
       <p>Douzi Custom Minifigs is an independent minifigure and collectibles studio. Each figure is designed in-house, printed on all six sides, and packed in its own labeled case and a DOUZI-branded zip bag.</p>
-      <div class="specs">
-        <div><b>6</b><span>Printed sides</span></div>
-        <div><b>2</b><span>Hair pieces</span></div>
-      </div>
-      <div class="drop" id="drop" aria-live="polite">
-        <div class="drop-head"><span class="dot"></span><span id="dropLabel">Wave 1 drops in</span></div>
-        <div class="cd" id="cd">
-          <div><b data-u="d">00</b><span>Days</span></div><i>:</i>
-          <div><b data-u="h">00</b><span>Hours</span></div><i>:</i>
-          <div><b data-u="m">00</b><span>Min</span></div><i>:</i>
-          <div><b data-u="s">00</b><span>Sec</span></div>
-        </div>
-        <div class="drop-date">Dec 25, 2026 · 00:00 China Time (UTC+8)</div>
-      </div>
+      <div class="cta"><a class="btn ghost" href="studio.html">About the studio →</a></div>
     </div>
   </section>
 
+  <section class="section" style="border-top:1px solid var(--line)">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">FAQ</div>
+        <h2>Good to know.</h2>
+      </div>
+      <a class="link-arrow" href="faq.html">All questions →</a>
+    </div>
+    <div class="faq-group"><div class="faq">
+      <details><summary>How do I buy a figure?</summary><div class="a"><p>Every product page has a <b>Buy on 微店 Weidian</b> button. Checkout happens on Weidian, where you pay and enter your shipping address. This website is a showroom; it never takes payment itself.</p></div></details>
+      <details><summary>Are these official LEGO products?</summary><div class="a"><p>No. DOUZI Customs is an independent studio and these are third-party custom figures, not official LEGO products. The prints are applied to genuine LEGO minifigure bodies.</p></div></details>
+      <details><summary>What is the difference between A grade and B grade?</summary><div class="a"><p><b>A grade</b> is a full-quality print. <b>B grade</b> uses the same design, but some details may be slightly distorted or blurred, or slightly out of alignment. The flaws are minor, and B grade costs less.</p></div></details>
+    </div></div>
+  </section>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="f-top">
     <div class="big">DOUZI<br><em>Customs</em></div>
     <div class="contact">
       Orders go through our 微店 Weidian shop. For questions, email us
       <br>
-      <a class="id" id="mailLink" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
     </div>
   </div>
   <div class="f-bot">
     <span>© 2026 Douzi Custom Minifigs</span>
-    <button type="button" id="replay">Replay intro ↺</button>
-    <a href="admin.html">Merchant login</a>
+    <div class="f-links">
+      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
+    </div>
     <span>Crafted with precision and care</span>
   </div>
 </footer>
 
-<!-- product modal -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div class="sheet">
-    <button class="close" id="mClose" aria-label="Close">✕</button>
-    <div class="gal">
-      <div class="main"><img id="mImg" alt=""></div>
-      <div class="thumbs" id="mThumbs"></div>
-    </div>
-    <div class="info">
-      <div class="eyebrow" id="mCat"></div>
-      <h3 id="mTitle"></h3>
-      <div class="price" id="mPrice"></div>
-      <p class="desc" id="mDesc"></p>
-      <div class="rows" id="mRows"></div>
-      <div class="how">
-        <a class="btn primary buy" id="mBuy" href="#" target="_blank" rel="noopener">Buy on 微店 Weidian ↗</a>
-        <p class="how-note" id="mBuyNote">Secure checkout on Weidian — payment, shipping address and delivery are all handled there.</p>
-        <b>Questions?</b> Email us at <a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a>.
-        <button class="m-back" type="button" id="mBack">← Back to shop</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-// Load outside libraries without letting a slow or blocked network (e.g. mainland China) freeze the page.
-// Each gets a few seconds; if it doesn't arrive, the site carries on without it (no 3D intro / built-in products).
-window.__libs = Promise.all([
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'
-].map(src => new Promise(done => {
-  const t = document.createElement('script'); t.src = src; t.async = true;
-  const timer = setTimeout(done, 4000);
-  t.onload = t.onerror = () => { clearTimeout(timer); done(); };
-  document.head.appendChild(t);
-})));
-</script>
 <script src="config.js?v=2"></script>
+<script src="assets/site.js?v=3"></script>
 <script>
-window.__libs.then(() => {
-/* ================= DATA ================= */
-// Snapshot shown to everyone; live data from the admin replaces it for viewers who can reach the database.
-const FALLBACK = [
-  {id:'saint-louis-w1',title:'Saint Louis (Wave 1)',
-   description:'Saint Louis minifigure, crafted with precision and care and printed on all six sides. Wave 1 includes two hair pieces, one of them an exclusive hair piece with an ahoge.',
-   price:268,category:'Minifigs',condition:'New',grade:'A grade',status:'active',
-   images:['img/card.jpg','img/front.jpg','img/side.jpg','img/front2.jpg','img/box.jpg'],updated:1794442711160},
-  {id:'saint-louis-b',title:'Saint Louis (B Grade)',
-   description:'B-grade printed minifigure, designed by Douzi. B grade means some details may be slightly distorted or blurred, or have small alignment issues, but overall the flaws are negligible.',
-   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'active',
-   images:['img/box.jpg','img/front.jpg'],updated:1794442089984}
-];
-const CATS = ['All','Minifigs','Accessories','Other'];
-let products = FALLBACK.slice();
-let settings = {};
-
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeSrc = s => (typeof s==='string' && /^(img\/|https:\/\/)/.test(s)) ? s : '';
-const safeLink = s => { const m = typeof s==='string' && s.match(/https:\/\/[^\s"'<>]+/); return m ? m[0] : ''; };
-const WEIDIAN_SHOP = 'https://weidian.com/?userid=1843403327';
-// Weidian item page for each product (matched by product id or title). A Weidian link saved in Merchant login overrides these.
-const WEIDIAN_ITEMS = {
-  'saint-louis-w1': 'https://weidian.com/item.html?itemID=7926459680',
-  'saint louis (wave 1)': 'https://weidian.com/item.html?itemID=7926459680',
-  'saint-louis-b': 'https://weidian.com/item.html?itemID=7926422458',
-  'saint louis (b grade)': 'https://weidian.com/item.html?itemID=7926422458'
-};
-const weidianItem = p => WEIDIAN_ITEMS[p.id] || WEIDIAN_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
-const weidianLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(weidian\.com|vdian\.com|youshop10\.com)\//i.test(u) ? u : ''; };
-const fmt = n => '¥' + (Number(n)||0).toFixed(2);
-
-/* ================= STOREFRONT ================= */
-let cat='All', sort='new';
-$('#tick').innerHTML = Array(2).fill(
-  ['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis · Wave 1','New Jersey · Jan 3','Raffaello · Mid-January','Designed by Douzi']
-  .map(t=>`<span>${t}</span><i>✦</i>`).join('')).join('');
-
-function renderChips(){ $('#chips').innerHTML = CATS.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${c}">${c}</button>`).join(''); }
-// Upcoming figures shown in the shop before they go on sale (no price / buy link yet).
-const UPCOMING = [
-  {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',
-   description:'Azur Lane New Jersey custom minifigure, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
-   images:['img/nj-design.jpg','img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']},
-  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,
-   description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
-   images:['img/raffaello-print.jpg']}
-];
-// Short label for an upcoming date ('Jan 3, 2027' -> 'Jan 3'; 'TBA' -> 'Soon').
-const soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/,? \d{4}$/,'');
-function visible(){
-  const norm=t=>String(t||'').trim().toLowerCase();
-  const live=products.filter(p=>p.status!=='hidden');
-  return live.concat(UPCOMING.filter(u=>!live.some(p=>p.id===u.id||norm(p.title).startsWith(norm(u.title)))));
-}
-function render(){
-  const all = visible();
-  let list = all.filter(p => (cat==='All' || p.category===cat) && !p.upcoming);
-  const soon = all.filter(p => (cat==='All' || p.category===cat) && p.upcoming);
-  list.sort((a,b)=> sort==='asc' ? a.price-b.price : sort==='desc' ? b.price-a.price : ((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0)));
-  const n=all.filter(p=>!p.upcoming).length, ns=all.length-n;
-  $('#count').textContent = `${n} item${n===1?'':'s'} available`+(ns?` · ${ns} coming soon`:'');
-  list = list.concat(soon);
-  $('#grid').innerHTML = list.length ? list.map(p=>{
-    const im=(p.images||[]).map(safeSrc).filter(Boolean);
-    const badge=p.upcoming?'Coming · '+esc(soonShort(p.upcoming)):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
-    return `<button class="card" data-id="${esc(p.id)}">
-      <div class="ph">
-        ${badge?`<span class="badge ${/^b/i.test(p.grade||'')?'b':''}">${badge}</span>`:''}
-        ${im[0]?(p.upcoming?`<img class="sheet" src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy">`:`<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`):''}
-        ${im[1]?`<img class="alt" src="${esc(im[1])}" alt="" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`:''}
-      </div>
-      <div class="meta">
-        <div><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3></div>
-        <div class="price${p.upcoming?' soon':''}">${p.upcoming?(/^tba$/i.test(p.upcoming)?'Date TBA':esc(p.upcoming)):fmt(p.price)}</div>
-      </div>
-    </button>`}).join('') : `<p class="empty">Nothing here yet — new pieces are on the way.</p>`;
-}
-renderChips(); render();
-$('#chips').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'); if(!b) return; cat=b.dataset.cat; renderChips(); render(); });
-$('#sort').addEventListener('change', e=>{ sort=e.target.value; render(); });
-
-function openProduct(id){
-  const p = visible().find(x=>x.id===id); if(!p) return;
-  const im=(p.images||[]).map(safeSrc).filter(Boolean);
-  $('#mCat').textContent=p.category||''; $('#mTitle').textContent=p.title||''; $('#mPrice').textContent=fmt(p.price); $('#mDesc').textContent=p.description||'';
-  $('#mRows').innerHTML=[['Condition',p.condition],['Grade',p.grade],['Category',p.category]].filter(r=>r[1]).map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('');
-  const item=weidianLink(p.buy_url)||weidianItem(p);
-  const b=$('#mBuy');
-  b.href=item||weidianLink(settings.xianyu_url)||WEIDIAN_SHOP; b.classList.remove('off');
-  b.textContent=item?'Buy on 微店 Weidian ↗':'Shop on 微店 Weidian ↗';
-  $('#mBuyNote').textContent='Secure checkout on Weidian — payment, shipping address and delivery are all handled there.';
-  if(p.upcoming){ const tba=/^tba$/i.test(p.upcoming)||p.approx; $('#mPrice').textContent=p.approx?'Expected '+p.upcoming:tba?'Release date TBA':'Releases '+p.upcoming; b.removeAttribute('href'); b.classList.add('off'); b.textContent=tba?'Coming soon on 微店':'Coming '+soonShort(p.upcoming)+' on 微店'; $('#mBuyNote').textContent=tba?'Exact date to be announced. Follow us on Weidian to hear first.':'Orders open '+p.upcoming+', 00:00 China time. Follow us on Weidian to hear first.'; }
-  const show=i=>{ $('#mImg').src=im[i]||''; $('#mImg').alt=p.title||''; [...$('#mThumbs').children].forEach((t,j)=>t.classList.toggle('on',i===j)); };
-  $('#mThumbs').innerHTML=im.map((src,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(src)}" alt=""></button>`).join('');
-  $('#mThumbs').onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) show(+b.dataset.i); };
-  show(0); $('#modal').classList.add('open'); $('#modal').scrollTop=0; document.body.style.overflow='hidden';
-  try{ if(!(history.state&&history.state.dz==='modal')) history.pushState({dz:'modal'},''); }catch(e){}
-}
-function hideProduct(){ $('#modal').classList.remove('open'); document.body.style.overflow=''; }
-// Opening a product adds a history step, so the phone's Back button / swipe-back (incl. WeChat) closes it.
-function closeProduct(){ if(history.state&&history.state.dz==='modal'){ history.back(); } else hideProduct(); }
-addEventListener('popstate', hideProduct);
-$('#grid').addEventListener('click', e=>{ const c=e.target.closest('.card'); if(c) openProduct(c.dataset.id); });
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProduct(b.dataset.open)));
-$('#mClose').onclick=closeProduct; $('#mBack').onclick=closeProduct;
-$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeProduct(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeProduct(); } });
-
-function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
-
-let io;
-function startReveals(){
-  if(io) return;
-  io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-}
-
+DZ.onData(()=>{
+  const list=DZ.visible().filter(p=>!p.upcoming).sort((a,b)=>((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0))).slice(0,4);
+  DZ.$('#homeGrid').innerHTML=list.map(DZ.card).join('') || '<p class="empty">New pieces are on the way.</p>';
+  DZ.observe(document);
+});
+if(Date.now()>=Date.parse(DZ.DROPS.wave1)) DZ.$('#heroTag').firstChild.textContent='Now available';
+</script>
+<script>
+DZ.loadScripts(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js']).then(()=>{
+const $=DZ.$, startReveals=DZ.startReveals;
 /* ================= INTRO (three.js particles) ================= */
 const Intro = (()=>{
   const el=$('#intro'); let renderer, scene, camera, mat, pts, raf, t0, state='idle', explodeT0=0, holdTimer;
@@ -725,74 +309,11 @@ const Intro = (()=>{
 (function boot(){
   let skip=false;
   try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) skip=true; }catch(e){}
+  // Show the intro once per visit; coming back to the home page from another page skips it.
+  try{ if(sessionStorage.getItem('douzi_intro')) skip=true; sessionStorage.setItem('douzi_intro','1'); }catch(e){}
   if(skip){ $('#intro').classList.add('off'); document.body.classList.remove('lock'); startReveals(); }
   else Intro.start();
 })();
-$('#replay').onclick=()=>{ scrollTo({top:0}); Intro.start(); };
-
-/* ================= COUNTDOWNS ================= */
-function countdown(el, dropISO, onLive){
-  if(!el) return;
-  const DROP = Date.parse(dropISO);
-  const cells = {}; el.querySelectorAll('[data-u]').forEach(b=>cells[b.dataset.u]=b);
-  const pad = n => String(n).padStart(2,'0');
-  (function tick(){
-    const ms = DROP - Date.now();
-    if(ms <= 0){ el.classList.add('live'); onLive && onLive(); return; }
-    const s = Math.floor(ms/1000);
-    cells.d.textContent = pad(Math.floor(s/86400));
-    cells.h.textContent = pad(Math.floor(s%86400/3600));
-    cells.m.textContent = pad(Math.floor(s%3600/60));
-    cells.s.textContent = pad(s%60);
-    setTimeout(tick, 1000 - (Date.now()%1000));
-  })();
-}
-// Wave 1 (Saint Louis): Dec 25, 00:00 China time
-countdown($('#drop'), '2026-12-25T00:00:00+08:00', () => {
-  $('#dropLabel').textContent = 'Wave 1 is live — now available';
-  $('#heroTag').firstChild.textContent = 'Now available';
-});
-// New Jersey: Jan 3, 2027, 00:00 China time
-countdown($('#dropNJ'), '2027-01-03T00:00:00+08:00', () => {
-  $('#dropNJ .drop-label').textContent = 'Out now — available in the shop';
-});
-
-/* ================= DATA (Supabase) ================= */
-(async function loadData(){
-  const cfg=window.DOUZI_CONFIG||{};
-  if(!window.supabase||!cfg.SUPABASE_URL||cfg.SUPABASE_URL.includes('YOUR-')) return; // keep built-in products
-  try{
-    const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);
-    const [p,s]=await Promise.all([
-      sb.from('products').select('*').eq('status','active').order('sort',{ascending:true}).order('updated_at',{ascending:false}),
-      sb.from('settings').select('*').eq('id',1).maybeSingle()
-    ]);
-    if(!p.error && Array.isArray(p.data)){
-      products=p.data.map(r=>({...r,price:Number(r.price),updated:Date.parse(r.updated_at)||0,images:Array.isArray(r.images)?r.images:[]}));
-      render();
-    }
-    if(!s.error && s.data){ settings.xianyu_url=s.data.xianyu_url||''; }
-  }catch(e){ console.warn('Supabase load failed, showing built-in products',e); }
-})();
-});
-</script>
-<!-- Visit counter: logs one anonymous visit per browser session to Supabase (table: visits) -->
-<script>
-window.__libs.then(function logVisit(){
-  const cfg = window.DOUZI_CONFIG || {};
-  if (!window.supabase || !cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes('YOUR-')) return;
-  try {
-    if (sessionStorage.getItem('douzi_logged')) return;
-    sessionStorage.setItem('douzi_logged', '1');
-    let vid = localStorage.getItem('douzi_vid');
-    if (!vid) { vid = crypto.randomUUID(); localStorage.setItem('douzi_vid', vid); }
-    const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-    sb.from('visits').insert({
-      visitor_id: vid,
-      path: location.pathname.slice(0, 200),
-      referrer: document.referrer.slice(0, 500)
-    }).then(() => {}, () => {});
-  } catch (e) { /* never break the page over analytics */ }
 });
 </script>
 </body>
