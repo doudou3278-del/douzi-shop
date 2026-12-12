@@ -127,6 +127,10 @@
 
   .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;border-top:1px solid var(--line)}
   .about .img{border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+  .about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .about .img{margin:0;background:var(--bg2)}
+  .about .img img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .about .img figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
   .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1.02;margin:18px 0 22px}
   .about p{color:var(--muted);max-width:460px}
   /* ============ WHAT'S NEXT ============ */
@@ -355,11 +359,14 @@
   </section>
 
   <section class="section about" id="about">
-    <div class="img reveal"><img src="img/box.jpg" alt="Saint Louis minifigure next to its custom-labeled case"></div>
+    <div class="about-imgs reveal">
+      <figure class="img"><img src="img/box.jpg" alt="Saint Louis minifigure next to its custom-labeled case" loading="lazy"><figcaption>Labeled display case</figcaption></figure>
+      <figure class="img"><img src="img/zip-bag.jpg" alt="Two clear zip bags printed with the black DOUZI Customs bean logo" loading="lazy"><figcaption>DOUZI zip bag · 4 × 6 cm</figcaption></figure>
+    </div>
     <div class="reveal">
       <div class="eyebrow">The Studio</div>
       <h2>Small batches.<br>Every side printed.</h2>
-      <p>Douzi Custom Minifigs is an independent minifigure and collectibles studio. Each figure is designed in-house, printed on all six sides, and packed in its own labeled case.</p>
+      <p>Douzi Custom Minifigs is an independent minifigure and collectibles studio. Each figure is designed in-house, printed on all six sides, and packed in its own labeled case and a DOUZI-branded zip bag.</p>
       <div class="specs">
         <div><b>6</b><span>Printed sides</span></div>
         <div><b>2</b><span>Hair pieces</span></div>
