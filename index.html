@@ -7,314 +7,144 @@
 <meta name="description" content="Original custom minifigures, designed and printed on all six sides in small batches by DOUZI Customs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=4">
-<link rel="stylesheet" href="assets/intro.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
-<body class="lock">
-<div id="intro" aria-label="Intro animation. Click to enter the shop.">
-  <div class="vig"></div>
-  <div class="grain"></div>
-  <div class="i-ui">
-    <div class="i-tl">DOUZI Customs — Studio</div>
-    <div class="i-tr">Custom Minifigs<br>Est. 2026</div>
-    <div class="i-bl">Loading collection<b id="iPct">000</b></div>
-    <div class="i-center" id="iCenter"><p>Crafted with precision and care.</p><span>Click to enter</span></div>
-    <button class="i-br" id="iSkip" type="button">Skip intro →</button>
-  </div>
-</div>
+<body class="home">
 <header class="nav">
-  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
-  <nav>
-    <a href="shop.html">Shop</a>
-    <a href="coming-soon.html">Coming Soon</a>
-    <a href="studio.html">Studio</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+  <a href="index.html" class="brand" aria-label="DOUZI Customs home"><b>DOUZI</b><em>Customs</em></a>
+  <nav class="nav-links"><a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a></nav>
+  <div class="nav-r">
+    <a class="pill" href="https://weidian.com/?userid=1843403327" target="_blank" rel="noopener">Weidian ↗</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><b aria-hidden="true"></b></button>
+  </div>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="reveal">
-      <div class="eyebrow">Independent Minifigure Studio</div>
-      <h1>Crafted with <em>precision</em> and care.</h1>
-      <p class="lede">Original custom minifigures, designed and printed in small batches by Douzi. Every figure is checked by hand before it ships.</p>
-      <div class="cta">
-        <a class="btn primary" href="shop.html">Shop the collection →</a>
-        <a class="btn ghost" href="coming-soon.html">What's next</a>
+  <!-- HERO -->
+  <section class="h-hero">
+    <div class="h-meta rise">
+      <span>Independent minifigure studio</span>
+      <span class="hide-s">Six-side printing · Small batches</span>
+      <span>Est. 2026</span>
+    </div>
+    <div class="h-stage">
+      <figure class="h-photo rise d2">
+        <img src="img/front.jpg" alt="Saint Louis custom minifigure on a display base">
+        <figcaption><b>No. 001</b><span id="heroTag">Saint Louis · Wave 1</span></figcaption>
+      </figure>
+      <div class="h-word rise d1" aria-label="DOUZI Customs">
+        <span data-fit data-maxvh=".4">DOUZI</span>
+        <em class="sig">Customs</em>
       </div>
     </div>
-    <div class="hero-art reveal">
-      <div class="frame"><img src="img/front.jpg" alt="Saint Louis custom minifigure on a display base"></div>
-      <span class="num">No. 001 / Wave 1</span>
-      <div class="tag" id="heroTag">Wave 1 · Dec 25<strong>Saint Louis</strong></div>
-      <a class="up-next" href="coming-soon.html"><img src="img/nj-print.jpg" alt=""><span class="t">Up next · Jan 3<strong>New Jersey</strong></span><span class="arr">→</span></a>
+    <div class="h-bar rise d3">
+      <a class="h-scroll" href="#note">Scroll <i>↓</i></a>
+      <a class="h-next" href="coming-soon.html">
+        <img src="img/nj-print.jpg" alt="">
+        <span><small>Next drop · Jan 3</small><strong>New Jersey</strong></span>
+        <i>→</i>
+      </a>
     </div>
   </section>
 
   <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
-  <section class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Available Now</div>
-        <h2>New releases.</h2>
-      </div>
-      <a class="link-arrow" href="shop.html">View all products →</a>
+  <!-- STATEMENT -->
+  <section class="note" id="note">
+    <div class="eyebrow reveal">A note from Douzi</div>
+    <p class="note-text reveal">Every figure starts as a flat drawing and ends in its own labeled case. We print <b>all six sides</b>, make each figure in <b>small batches</b>, and <b>check every one by hand</b> before it ships.</p>
+    <div class="note-sig reveal"><em>Douzi</em><span>Founder · Designer</span></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" aria-label="Photo gallery">
+    <div class="gal-track">
+      <figure class="g tall"><img src="img/front.jpg" alt="Saint Louis minifigure, front view" loading="lazy"><figcaption>Saint Louis — Front<span>Wave 1 · 2026</span></figcaption></figure>
+      <blockquote class="g-quote">“Printed on<br>every side.”</blockquote>
+      <figure class="g wide"><img src="img/box.jpg" alt="Saint Louis minifigure next to its labeled case" loading="lazy"><figcaption>Labeled display case<span>Studio · 2026</span></figcaption></figure>
+      <figure class="g tall"><img src="img/side.jpg" alt="Saint Louis minifigure, side view" loading="lazy"><figcaption>Saint Louis — Side<span>Wave 1 · 2026</span></figcaption></figure>
+      <blockquote class="g-quote">“Small batches.<br>Checked by hand.”</blockquote>
+      <figure class="g tall"><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures" loading="lazy"><figcaption>New Jersey — Test print<span>Workbench · 2026</span></figcaption></figure>
+      <figure class="g wide"><img src="img/zip-bag.jpg" alt="DOUZI Customs zip bags with the bean logo" loading="lazy"><figcaption>DOUZI zip bag · 4 × 6 cm<span>Packaging · 2026</span></figcaption></figure>
+    </div>
+    <div class="gal-hint">Drag / swipe <i>→</i></div>
+  </section>
+
+  <!-- SPLIT TILES -->
+  <section class="tiles">
+    <a class="tile reveal" href="shop.html">
+      <img src="img/card.jpg" alt="" loading="lazy">
+      <div class="tile-in"><span class="k">01 — Available now</span><h2>Shop<br><em>Now</em></h2><i>→</i></div>
+    </a>
+    <a class="tile reveal" href="coming-soon.html">
+      <img src="img/nj-sculpt-front.jpg" alt="" loading="lazy">
+      <div class="tile-in"><span class="k">02 — On the workbench</span><h2>Coming<br><em>Soon</em></h2><i>→</i></div>
+    </a>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="section coll">
+    <div class="big-head reveal">
+      <h2>The<br>Collection</h2>
+      <div class="big-head-r"><span class="count" id="homeCount"></span><a class="link-arrow" href="shop.html">View all →</a></div>
     </div>
     <div class="grid" id="homeGrid"></div>
   </section>
 
-  <div class="pillars reveal">
-    <div><div class="k">01 · Print</div><h3>Every side printed.</h3><p>Front, back, sides, arms and legs are all UV printed, so the figure looks finished from every angle.</p></div>
-    <div><div class="k">02 · Batch</div><h3>Small batches.</h3><p>Each figure is made in short waves and checked by hand before it ships.</p></div>
-    <div><div class="k">03 · Pack</div><h3>Packed with care.</h3><p>A labeled display case and a DOUZI zip bag for every figure.</p></div>
-  </div>
-
-  <section class="section">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">Coming Soon</div>
-        <h2>On the workbench.</h2>
-      </div>
-      <a class="link-arrow" href="coming-soon.html">See all upcoming →</a>
-    </div>
-    <div class="soon-grid reveal">
-      <a class="soon-card" href="product.html?id=new-jersey"><img src="img/nj-design.jpg" alt="New Jersey print design" loading="lazy"><div class="b"><div><div class="nx-no">No. 002 · Azur Lane</div><h3>New Jersey</h3></div><div class="d">Jan 3, 2027</div></div></a>
-      <a class="soon-card" href="product.html?id=raffaello"><img src="img/raffaello-print.jpg" alt="Raffaello print design" loading="lazy"><div class="b"><div><div class="nx-no">No. 003 · Azur Lane</div><h3>Raffaello</h3></div><div class="d">Mid-January 2027</div></div></a>
-    </div>
-  </section>
-
-  <section class="section about">
-    <div class="about-imgs reveal">
-      <figure class="img"><img src="img/box.jpg" alt="Saint Louis minifigure next to its custom-labeled case" loading="lazy"><figcaption>Labeled display case</figcaption></figure>
-      <figure class="img"><img src="img/zip-bag.jpg" alt="Two clear zip bags printed with the black DOUZI Customs bean logo" loading="lazy"><figcaption>DOUZI zip bag · 4 × 6 cm</figcaption></figure>
-    </div>
-    <div class="reveal">
+  <!-- STUDIO PROMO -->
+  <section class="promo">
+    <div class="promo-txt reveal">
       <div class="eyebrow">The Studio</div>
-      <h2>Small batches.<br>Every side printed.</h2>
-      <p>Douzi Custom Minifigs is an independent minifigure and collectibles studio. Each figure is designed in-house, printed on all six sides, and packed in its own labeled case and a DOUZI-branded zip bag.</p>
-      <div class="cta"><a class="btn ghost" href="studio.html">About the studio →</a></div>
+      <h2>Packed<br><em>with care</em></h2>
+      <p>Each figure ships in a labeled display case and a DOUZI-branded zip bag. Orders and payment go through our 微店 Weidian shop.</p>
+      <div class="cta"><a class="btn primary" href="https://weidian.com/?userid=1843403327" target="_blank" rel="noopener">Visit the Weidian shop ↗</a><a class="btn ghost" href="studio.html">About the studio</a></div>
+    </div>
+    <div class="promo-imgs reveal">
+      <img src="img/box.jpg" alt="Saint Louis minifigure next to its custom-labeled case" loading="lazy">
+      <img src="img/zip-bag.jpg" alt="Clear zip bags printed with the black DOUZI Customs bean logo" loading="lazy">
     </div>
   </section>
 
-  <section class="section" style="border-top:1px solid var(--line)">
-    <div class="sec-head reveal">
-      <div>
-        <div class="eyebrow">FAQ</div>
-        <h2>Good to know.</h2>
-      </div>
-      <a class="link-arrow" href="faq.html">All questions →</a>
+  <!-- FAQ -->
+  <section class="section">
+    <div class="big-head reveal">
+      <h2>Good<br>to know</h2>
+      <div class="big-head-r"><a class="link-arrow" href="faq.html">All questions →</a></div>
     </div>
-    <div class="faq-group"><div class="faq">
+    <div class="faq">
       <details><summary>How do I buy a figure?</summary><div class="a"><p>Every product page has a <b>Buy on 微店 Weidian</b> button. Checkout happens on Weidian, where you pay and enter your shipping address. This website is a showroom; it never takes payment itself.</p></div></details>
       <details><summary>Are these official LEGO products?</summary><div class="a"><p>No. DOUZI Customs is an independent studio and these are third-party custom figures, not official LEGO products. The prints are applied to genuine LEGO minifigure bodies.</p></div></details>
       <details><summary>What is the difference between A grade and B grade?</summary><div class="a"><p><b>A grade</b> is a full-quality print. <b>B grade</b> uses the same design, but some details may be slightly distorted or blurred, or slightly out of alignment. The flaws are minor, and B grade costs less.</p></div></details>
-    </div></div>
+    </div>
   </section>
 </main>
 
-<footer>
-  <div class="f-top">
-    <div class="big">DOUZI<br><em>Customs</em></div>
-    <div class="contact">
-      Orders go through our 微店 Weidian shop. For questions, email us
-      <br>
-      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+<footer class="foot">
+  <div class="foot-top">
+    <p class="foot-tag">Always crafted<br><em>with care.</em></p>
+    <div class="foot-cols">
+      <div><div class="k">Shop</div><a href="https://weidian.com/?userid=1843403327" target="_blank" rel="noopener">微店 Weidian ↗</a><a href="shop.html">All figures</a><a href="coming-soon.html">Coming soon</a></div>
+      <div><div class="k">Studio</div><a href="studio.html">About the studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+      <div><div class="k">Questions</div><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Orders and payment go through our Weidian shop.</span></div>
     </div>
   </div>
-  <div class="f-bot">
-    <span>© 2026 Douzi Custom Minifigs</span>
-    <div class="f-links">
-      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
-    </div>
-    <span>Crafted with precision and care</span>
-  </div>
+  <div class="foot-word" aria-hidden="true"><span data-fit>DOUZI</span><em>Customs</em></div>
+  <div class="f-bot"><span>© 2026 Douzi Custom Minifigs</span><a href="admin.html">Merchant login</a><span>Independent minifigure studio</span></div>
 </footer>
 
 <script src="config.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script>
 DZ.onData(()=>{
-  const list=DZ.visible().filter(p=>!p.upcoming).sort((a,b)=>((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0))).slice(0,4);
+  const all=DZ.visible(), now=all.filter(p=>!p.upcoming).sort((a,b)=>((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0))), soon=all.filter(p=>p.upcoming);
+  const list=now.slice(0,4).concat(soon);
   DZ.$('#homeGrid').innerHTML=list.map(DZ.card).join('') || '<p class="empty">New pieces are on the way.</p>';
+  DZ.$('#homeCount').textContent=`${now.length} available · ${soon.length} coming`;
   DZ.observe(document);
 });
-if(Date.now()>=Date.parse(DZ.DROPS.wave1)) DZ.$('#heroTag').firstChild.textContent='Now available';
-</script>
-<script>
-DZ.loadScripts(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js']).then(()=>{
-const $=DZ.$, startReveals=DZ.startReveals;
-/* ================= INTRO (three.js particles) ================= */
-const Intro = (()=>{
-  const el=$('#intro'); let renderer, scene, camera, mat, pts, raf, t0, state='idle', explodeT0=0, holdTimer;
-  const mouse={x:9,y:9,tx:9,ty:9};
-  function finish(){
-    cancelAnimationFrame(raf); clearTimeout(holdTimer);
-    el.classList.add('gone'); document.body.classList.remove('lock');
-    setTimeout(()=>{ el.classList.add('off'); if(renderer){ renderer.dispose(); renderer.domElement.remove(); pts.geometry.dispose(); mat.dispose(); renderer=null; } },1150);
-    startReveals(); state='done';
-  }
-  function enter(){
-    if(state==='exploding'||state==='done') return;
-    if(!renderer){ finish(); return; }
-    state='exploding'; explodeT0=performance.now();
-    $('#iCenter').classList.remove('show');
-    setTimeout(()=>{ el.classList.add('gone'); document.body.classList.remove('lock'); startReveals(); },650);
-    setTimeout(finish,1500);
-  }
-  function sampleText(worldW){
-    const narrow=innerWidth<700, W=1400, H=narrow?640:300, c=document.createElement('canvas'); c.width=W; c.height=H;
-    const g=c.getContext('2d'); g.fillStyle='#fff'; g.textBaseline='middle';
-    const A=w=>`400 ${w}px "Instrument Serif", Georgia, serif`, B=w=>`italic 400 ${w}px "Instrument Serif", Georgia, serif`;
-    if(narrow){ // phones: "DOUZI" over "Customs"
-      g.textAlign='center';
-      g.font=A(330); g.fillText('DOUZI',W/2,185);
-      g.font=B(300); g.fillText('Customs',W/2,470);
-    } else {   // "DOUZI Customs" on one line, "Customs" in italic
-      g.textAlign='left';
-      g.font=A(210); const wA=g.measureText('DOUZI ').width; g.font=B(210); const wB=g.measureText('Customs').width;
-      const x0=(W-wA-wB)/2;
-      g.font=A(210); g.fillText('DOUZI ',x0,H/2+12); g.font=B(210); g.fillText('Customs',x0+wA,H/2+12);
-    }
-    const d=g.getImageData(0,0,W,H).data, out=[];
-    for(let y=0;y<H;y+=3) for(let x=0;x<W;x+=3) if(d[(y*W+x)*4+3]>120) out.push([(x-W/2)/W*worldW,-(y-H/2)/W*worldW]);
-    return out;
-  }
-  async function start(){
-    state='loading';
-    el.classList.remove('off','gone'); document.body.classList.add('lock');
-    $('#iCenter').classList.remove('show'); $('#iPct').textContent='000';
-    if(!window.THREE){ finish(); return; }
-    try{ await Promise.race([Promise.all([document.fonts.load('210px "Instrument Serif"'),document.fonts.load('italic 210px "Instrument Serif"')]), new Promise(r=>setTimeout(r,1500))]); }catch(e){}
-    try{
-      renderer=new THREE.WebGLRenderer({antialias:false,alpha:false,powerPreference:'high-performance'});
-    }catch(e){ renderer=null; finish(); return; }
-    const pr=Math.min(devicePixelRatio||1,2);
-    renderer.setPixelRatio(pr); renderer.setSize(innerWidth,innerHeight); renderer.setClearColor(0x050506,1);
-    el.prepend(renderer.domElement);
-    scene=new THREE.Scene();
-    camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,1000); camera.position.set(0,0,70);
-    const visH=2*70*Math.tan(22.5*Math.PI/180), visW=visH*camera.aspect;
-    const textW=Math.min(62,visW*.82);
-    let tp=sampleText(textW);
-    const maxText=innerWidth<700?6000:10000;
-    if(tp.length>maxText){ for(let i=tp.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[tp[i],tp[j]]=[tp[j],tp[i]];} tp=tp.slice(0,maxText); }
-    const DUST=innerWidth<700?1500:3200, N=tp.length+DUST;
-    const aStart=new Float32Array(N*3), aTarget=new Float32Array(N*3), aRand=new Float32Array(N*4), aColor=new Float32Array(N*3), pos=new Float32Array(N*3);
-    const gold=[.85,.70,.37], cream=[.95,.92,.86], blue=[.36,.47,.98];
-    for(let i=0;i<N;i++){
-      const isDust=i>=tp.length;
-      // start: far shell, mostly behind
-      const u=Math.random()*2-1, th=Math.random()*Math.PI*2, r=60+Math.random()*90, s=Math.sqrt(1-u*u);
-      aStart[i*3]=r*s*Math.cos(th); aStart[i*3+1]=r*u*.7; aStart[i*3+2]=r*s*Math.sin(th)-70;
-      if(isDust){
-        aTarget[i*3]=(Math.random()-.5)*visW*1.6; aTarget[i*3+1]=(Math.random()-.5)*visH*1.6; aTarget[i*3+2]=-80+Math.random()*95;
-      }else{
-        aTarget[i*3]=tp[i][0]; aTarget[i*3+1]=tp[i][1]+3; aTarget[i*3+2]=(Math.random()-.5)*1.6;
-      }
-      aRand[i*4]=Math.random(); aRand[i*4+1]=Math.random(); aRand[i*4+2]=Math.random(); aRand[i*4+3]=Math.random();
-      const k=Math.random(), col= isDust ? (k<.6?cream:k<.85?gold:blue) : (k<.68?gold:k<.93?cream:blue);
-      const dim=isDust?.45:1;
-      aColor[i*3]=col[0]*dim; aColor[i*3+1]=col[1]*dim; aColor[i*3+2]=col[2]*dim;
-    }
-    const geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    geo.setAttribute('aStart',new THREE.BufferAttribute(aStart,3));
-    geo.setAttribute('aTarget',new THREE.BufferAttribute(aTarget,3));
-    geo.setAttribute('aRand',new THREE.BufferAttribute(aRand,4));
-    geo.setAttribute('aColor',new THREE.BufferAttribute(aColor,3));
-    mat=new THREE.ShaderMaterial({
-      transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
-      uniforms:{uTime:{value:0},uProgress:{value:0},uExplode:{value:0},uPR:{value:pr},uAspect:{value:camera.aspect},uMouse:{value:new THREE.Vector2(9,9)}},
-      vertexShader:`
-        uniform float uTime,uProgress,uExplode,uPR,uAspect; uniform vec2 uMouse;
-        attribute vec3 aStart; attribute vec3 aTarget; attribute vec4 aRand; attribute vec3 aColor;
-        varying vec3 vColor; varying float vAlpha;
-        void main(){
-          float delay=aRand.x*.45;
-          float t=clamp((uProgress-delay)/.55,0.,1.);
-          float e=1.-pow(1.-t,4.);
-          float ang=(1.-e)*(2.2+aRand.z*3.);
-          float ca=cos(ang), sa=sin(ang);
-          vec3 s=vec3(ca*aStart.x-sa*(aStart.z+70.), aStart.y, sa*aStart.x+ca*(aStart.z+70.)-70.);
-          vec3 p=mix(s,aTarget,e);
-          p+=vec3(sin(uTime*1.3+aRand.w*6.283),cos(uTime*1.1+aRand.y*6.283),sin(uTime*.9+aRand.x*6.283))*.13*(.35+aRand.y);
-          float ex=uExplode*uExplode;
-          vec3 dir=normalize(vec3(aTarget.xy,0.)+vec3(aRand.y-.5,aRand.w-.5,0.)*10.+vec3(0.,0.,.001));
-          p+=dir*ex*(35.+aRand.z*85.);
-          p.z+=ex*(25.+aRand.x*95.);
-          vec4 mv=modelViewMatrix*vec4(p,1.);
-          vec4 clip=projectionMatrix*mv;
-          vec2 ndc=clip.xy/clip.w;
-          vec2 d=ndc-uMouse; d.x*=uAspect;
-          float l=length(d);
-          float f=smoothstep(.3,0.,l)*(1.-uExplode);
-          vec2 push=l>1e-4 ? d/l : vec2(0.);
-          push.x/=uAspect;
-          ndc+=push*f*.09;
-          clip.xy=ndc*clip.w;
-          gl_Position=clip;
-          float depth=-mv.z;
-          float sz=aRand.y*1.7+.55;
-          gl_PointSize= depth<1. ? 0. : sz*uPR*(150./depth)*(1.+f*1.6);
-          vColor=aColor*(1.+f*1.6);
-          vAlpha=(.3+.7*e)*(1.-uExplode*.9)*min(1.,uProgress*5.);
-        }`,
-      fragmentShader:`
-        varying vec3 vColor; varying float vAlpha;
-        void main(){
-          float d=length(gl_PointCoord-.5);
-          float a=smoothstep(.5,0.,d); a=a*a*1.3;
-          gl_FragColor=vec4(vColor,a*vAlpha);
-        }`
-    });
-    pts=new THREE.Points(geo,mat); pts.frustumCulled=false; scene.add(pts);
-    t0=performance.now(); state='forming';
-    const BUILD=2900;
-    const loop=now=>{
-      raf=requestAnimationFrame(loop);
-      const el2=now-t0, u=mat.uniforms;
-      u.uTime.value=el2/1000;
-      if(state==='forming'||state==='hold'){
-        const p=Math.min(1,el2/BUILD); u.uProgress.value=p;
-        $('#iPct').textContent=String(Math.round(Math.min(1,el2/(BUILD+400))*100)).padStart(3,'0');
-        if(p>=1 && state==='forming' && el2>BUILD+400){ state='hold'; $('#iCenter').classList.add('show'); holdTimer=setTimeout(enter,3600); }
-      }
-      if(state==='exploding'){
-        const k=Math.min(1,(now-explodeT0)/1300); u.uExplode.value=k;
-        camera.position.z=70-28*k*k;
-      }
-      mouse.x+=(mouse.tx-mouse.x)*.12; mouse.y+=(mouse.ty-mouse.y)*.12;
-      u.uMouse.value.set(mouse.x,mouse.y);
-      const mx=Math.abs(mouse.tx)<2?mouse.tx:0, my=Math.abs(mouse.ty)<2?mouse.ty:0;
-      camera.rotation.y+=(-mx*.06-camera.rotation.y)*.05;
-      camera.rotation.x+=(my*.04-camera.rotation.x)*.05;
-      renderer.render(scene,camera);
-    };
-    raf=requestAnimationFrame(loop);
-  }
-  function onMove(e){ const p=e.touches?e.touches[0]:e; mouse.tx=p.clientX/innerWidth*2-1; mouse.ty=-(p.clientY/innerHeight*2-1); }
-  el.addEventListener('pointermove',onMove);
-  el.addEventListener('pointerleave',()=>{ mouse.tx=9; mouse.ty=9; });
-  el.addEventListener('click',e=>{ if(e.target.id==='iSkip'){ finish(); return; } if(state==='hold') enter(); });
-  addEventListener('wheel',()=>{ if(state==='hold') enter(); },{passive:true});
-  addEventListener('keydown',e=>{ if(state==='hold'&&(e.key==='Enter'||e.key===' ')) enter(); });
-  addEventListener('resize',()=>{ if(!renderer) return; renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); mat.uniforms.uAspect.value=camera.aspect; });
-  return {start,finish:()=>finish(),get state(){return state}};
-})();
-
-(function boot(){
-  let skip=false;
-  try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) skip=true; }catch(e){}
-  // Show the intro once per visit; coming back to the home page from another page skips it.
-  try{ if(sessionStorage.getItem('douzi_intro')) skip=true; sessionStorage.setItem('douzi_intro','1'); }catch(e){}
-  if(skip){ $('#intro').classList.add('off'); document.body.classList.remove('lock'); startReveals(); }
-  else Intro.start();
-})();
-});
+if(Date.now()>=Date.parse(DZ.DROPS.wave1)) DZ.$('#heroTag').textContent='Saint Louis · Available now';
 </script>
 </body>
 </html>

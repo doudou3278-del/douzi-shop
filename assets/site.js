@@ -150,10 +150,46 @@ DZ.observe = root => { if(io) root.querySelectorAll('.reveal:not(.in)').forEach(
 /* ---------- ticker ---------- */
 DZ.ticker = () => {
   const t=$('#tick'); if(!t) return;
-  t.innerHTML=Array(2).fill(['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis · Wave 1','New Jersey · Jan 3','Raffaello · Mid-January','Designed by Douzi']
-    .map(x=>`<span>${x}</span><i>✦</i>`).join('')).join('');
+  t.innerHTML=Array(2).fill(['Custom Minifigs','Six-Side Printing','Small Batches','Saint Louis','New Jersey','Raffaello','Designed by Douzi']
+    .map((x,i)=>`<span${i%2?' class="o"':''}>${x}</span><i>✦</i>`).join('')).join('');
 };
 
-// Pages other than the home page start their reveals right away (home waits for the intro).
-document.addEventListener('DOMContentLoaded',()=>{ DZ.ticker(); if(!document.getElementById('intro')) DZ.startReveals(); });
+/* ---------- full-screen menu (same on every page) ---------- */
+const PAGES=[['index.html','Home'],['shop.html','Shop'],['coming-soon.html','Coming Soon'],['studio.html','Studio'],['faq.html','FAQ'],['contact.html','Contact']];
+DZ.menu = () => {
+  const btn=$('.menu-btn'); if(!btn) return;
+  const here=(location.pathname.split('/').pop()||'index.html');
+  const m=document.createElement('div'); m.className='menu'; m.id='menu'; m.setAttribute('aria-hidden','true');
+  m.innerHTML=`<nav class="menu-links">${PAGES.map(([h,t],i)=>`<a href="${h}"${h===here?' class="on" aria-current="page"':''}><i>${String(i+1).padStart(2,'0')}</i><span>${t}</span></a>`).join('')}</nav>
+    <div class="menu-foot"><a href="${DZ.WEIDIAN_SHOP}" target="_blank" rel="noopener">微店 Weidian shop ↗</a><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Crafted with precision and care</span></div>`;
+  document.body.appendChild(m);
+  const set=open=>{ document.body.classList.toggle('menu-open',open); btn.setAttribute('aria-expanded',open); m.setAttribute('aria-hidden',!open); btn.querySelector('span').textContent=open?'Close':'Menu'; };
+  btn.addEventListener('click',()=>set(!document.body.classList.contains('menu-open')));
+  m.addEventListener('click',e=>{ if(e.target.closest('a')) set(false); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') set(false); });
+};
+
+/* ---------- giant words that fill their line (hero + footer) ---------- */
+DZ.fit = () => document.querySelectorAll('[data-fit]').forEach(el=>{
+  el.style.fontSize='100px';
+  const w=el.parentElement.clientWidth, sw=el.scrollWidth;
+  if(!sw) return;
+  let fs=100*w/sw*(+el.dataset.fit||1);
+  if(el.dataset.maxvh) fs=Math.min(fs,innerHeight*el.dataset.maxvh);
+  el.style.fontSize=fs+'px';
+  el.parentElement.style.setProperty('--wf',fs+'px');
+});
+addEventListener('resize',()=>DZ.fit());
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>DZ.fit());
+
+/* ---------- drag-to-scroll photo strips (mouse; touch scrolls natively) ---------- */
+DZ.dragScroll = () => document.querySelectorAll('.gal-track').forEach(t=>{
+  let x0=0, s0=0, down=false, moved=false;
+  t.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') return; down=true; moved=false; x0=e.clientX; s0=t.scrollLeft; t.classList.add('drag'); });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-x0; if(Math.abs(dx)>3) moved=true; t.scrollLeft=s0-dx; });
+  addEventListener('pointerup',()=>{ down=false; t.classList.remove('drag'); });
+  t.addEventListener('click',e=>{ if(moved){ e.preventDefault(); moved=false; } },true);
+});
+
+document.addEventListener('DOMContentLoaded',()=>{ DZ.ticker(); DZ.menu(); DZ.fit(); DZ.dragScroll(); DZ.startReveals(); });
 })();

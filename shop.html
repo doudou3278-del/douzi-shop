@@ -7,21 +7,19 @@
 <meta name="description" content="Shop DOUZI custom minifigures.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 
 <header class="nav">
-  <a href="index.html" class="brand"><b>DOUZI</b><span>Custom Minifigs</span></a>
-  <nav>
-    <a href="shop.html" class="on" aria-current="page">Shop</a>
-    <a href="coming-soon.html">Coming Soon</a>
-    <a href="studio.html">Studio</a>
-    <a href="faq.html">FAQ</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+  <a href="index.html" class="brand" aria-label="DOUZI Customs home"><b>DOUZI</b><em>Customs</em></a>
+  <nav class="nav-links"><a href="shop.html" class="on" aria-current="page">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a></nav>
+  <div class="nav-r">
+    <a class="pill" href="https://weidian.com/?userid=1843403327" target="_blank" rel="noopener">Weidian ↗</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><b aria-hidden="true"></b></button>
+  </div>
 </header>
 
 <main id="top">
@@ -45,26 +43,21 @@
   </section>
 </main>
 
-<footer>
-  <div class="f-top">
-    <div class="big">DOUZI<br><em>Customs</em></div>
-    <div class="contact">
-      Orders go through our 微店 Weidian shop. For questions, email us
-      <br>
-      <a class="id" href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com <span aria-hidden="true">✉</span></a>
+<footer class="foot">
+  <div class="foot-top">
+    <p class="foot-tag">Always crafted<br><em>with care.</em></p>
+    <div class="foot-cols">
+      <div><div class="k">Shop</div><a href="https://weidian.com/?userid=1843403327" target="_blank" rel="noopener">微店 Weidian ↗</a><a href="shop.html">All figures</a><a href="coming-soon.html">Coming soon</a></div>
+      <div><div class="k">Studio</div><a href="studio.html">About the studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+      <div><div class="k">Questions</div><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Orders and payment go through our Weidian shop.</span></div>
     </div>
   </div>
-  <div class="f-bot">
-    <span>© 2026 Douzi Custom Minifigs</span>
-    <div class="f-links">
-      <a href="shop.html">Shop</a><a href="coming-soon.html">Coming Soon</a><a href="studio.html">Studio</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="admin.html">Merchant login</a>
-    </div>
-    <span>Crafted with precision and care</span>
-  </div>
+  <div class="foot-word" aria-hidden="true"><span data-fit>DOUZI</span><em>Customs</em></div>
+  <div class="f-bot"><span>© 2026 Douzi Custom Minifigs</span><a href="admin.html">Merchant login</a><span>Independent minifigure studio</span></div>
 </footer>
 
 <script src="config.js?v=2"></script>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 <script>
 let cat='All', sort='new';
 const $=DZ.$;
