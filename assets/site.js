@@ -16,11 +16,11 @@ DZ.FALLBACK = [
   {id:'saint-louis-w1',title:'Saint Louis (Wave 1)',
    description:'Saint Louis minifigure, crafted with precision and care and printed on all six sides. Wave 1 includes two hair pieces, one of them an exclusive hair piece with an ahoge.',
    price:268,category:'Minifigs',condition:'New',grade:'A grade',status:'active',
-   images:['img/card.jpg','img/sl-design.jpg','img/front.jpg','img/side.jpg','img/front2.jpg','img/box.jpg'],updated:1794442711160},
+   images:['img/card.jpg','img/sl-design.jpg','img/sl-front.jpg','img/sl-diorama.jpg','img/sl-back.jpg'],updated:1794442711160},
   {id:'saint-louis-b',title:'Saint Louis (B Grade)',
    description:'B-grade printed minifigure, designed by Douzi. B grade means some details may be slightly distorted or blurred, or have small alignment issues, but overall the flaws are negligible.',
    price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'active',
-   images:['img/box.jpg','img/front.jpg','img/sl-design.jpg'],updated:1794442089984}
+   images:['img/sl-front.jpg','img/sl-back.jpg','img/sl-design.jpg'],updated:1794442089984}
 ];
 // Upcoming figures, shown before they go on sale (no price / buy link yet).
 DZ.UPCOMING = [
@@ -102,7 +102,7 @@ DZ.libs.then(async () => {
     ]);
     if(!s.error && s.data){ DZ.settings.xianyu_url=s.data.xianyu_url||''; }
     if(!p.error && Array.isArray(p.data)){
-      DZ.products=p.data.map(r=>({...r,price:Number(r.price),updated:Date.parse(r.updated_at)||0,images:Array.isArray(r.images)?r.images:[]}));
+      DZ.products=p.data.map(r=>({...r,price:Number(r.price),updated:Date.parse(r.updated_at)||0,images:window.DOUZI_IMAGES(r.images)}));
     }
   }catch(e){ console.warn('Supabase load failed, showing built-in products',e); }
   DZ.loaded=true; listeners.forEach(fn=>fn());
