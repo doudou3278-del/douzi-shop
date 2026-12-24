@@ -26,8 +26,8 @@ DZ.FALLBACK = [
 DZ.UPCOMING = [
   {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',no:'002',
    description:'Azur Lane New Jersey custom minifigure in her bunny outfit, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
-   images:['img/nj-design.jpg','img/nj-print.jpg','img/nj-sculpt-front.jpg','img/nj-sculpt-side.jpg']},
-  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
+   images:['img/nj-card.jpg','img/nj-design.jpg','img/nj-front.jpg','img/nj-diorama.jpg','img/nj-back.jpg','img/nj-side.jpg','img/sl-nj-duo.jpg']},
+  {id:'raffaello',sheet:true,title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
    description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
    images:['img/raffaello-print.jpg']}
 ];
@@ -72,7 +72,7 @@ DZ.find = id => {
 DZ.card = p => {
   const im=(p.images||[]).map(DZ.safeSrc).filter(Boolean);
   const badge=p.upcoming?'Coming · '+esc(DZ.soonShort(p.upcoming)):[p.condition,p.grade].filter(Boolean).map(esc).join(' · ');
-  const first = !im[0] ? '' : p.upcoming
+  const first = !im[0] ? '' : p.sheet
     ? `<img class="sheet" src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy">`
     : `<img src="${esc(im[0])}" alt="${esc(p.title)}" loading="lazy" onload="if(this.naturalWidth>this.naturalHeight*1.1)this.classList.add('wide')">`;
   return `<a class="card" href="${DZ.link(p)}">

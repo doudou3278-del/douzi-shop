@@ -86,6 +86,7 @@
   .nx-gal.gray{background:#6f6f6f}
   .nx-main{display:block;width:100%;aspect-ratio:2576/990;object-fit:contain;background:#6f6f6f}
   .nx-main.light{background:#fff}
+  .nx-main.label{aspect-ratio:1619/972}
   .nx-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
   .nx-thumbs figure{margin:0;border-right:1px solid var(--line)}
   .nx-thumbs figure:last-child{border-right:0}

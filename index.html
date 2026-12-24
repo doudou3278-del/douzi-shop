@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body class="home">
 <header class="nav">
@@ -42,7 +42,7 @@
     <div class="h-bar rise d3">
       <a class="h-scroll" href="#note">Scroll <i>↓</i></a>
       <a class="h-next" href="coming-soon.html">
-        <img src="img/nj-print.jpg" alt="">
+        <img src="img/nj-front.jpg" alt="">
         <span><small>Next drop · Jan 3</small><strong>New Jersey</strong></span>
         <i>→</i>
       </a>
@@ -66,7 +66,10 @@
       <figure class="g tall"><img src="img/sl-back.jpg" alt="Saint Louis minifigure, back view" loading="lazy"><figcaption>Saint Louis — Back<span>Wave 1 · 2026</span></figcaption></figure>
       <figure class="g tall"><img src="img/sl-diorama.jpg" alt="Saint Louis minifigure on a rocky display base" loading="lazy"><figcaption>Saint Louis — On display<span>Wave 1 · 2026</span></figcaption></figure>
       <blockquote class="g-quote">“Small batches.<br>Checked by hand.”</blockquote>
-      <figure class="g tall"><img src="img/nj-print.jpg" alt="Two New Jersey test-print minifigures" loading="lazy"><figcaption>New Jersey — Test print<span>Workbench · 2026</span></figcaption></figure>
+      <figure class="g tall"><img src="img/nj-front.jpg" alt="New Jersey minifigure in front of her labeled case" loading="lazy"><figcaption>New Jersey — Front<span>Coming Jan 3</span></figcaption></figure>
+      <figure class="g tall"><img src="img/nj-back.jpg" alt="New Jersey minifigure from behind, showing the long gradient ponytail" loading="lazy"><figcaption>New Jersey — Ponytail<span>Coming Jan 3</span></figcaption></figure>
+      <figure class="g tall"><img src="img/nj-diorama.jpg" alt="New Jersey minifigure on a rocky display base" loading="lazy"><figcaption>New Jersey — On display<span>Coming Jan 3</span></figcaption></figure>
+      <figure class="g wide"><img src="img/sl-nj-duo.jpg" alt="Saint Louis and New Jersey minifigures side by side with their labeled cases" loading="lazy"><figcaption>Saint Louis &amp; New Jersey<span>2026 – 2027</span></figcaption></figure>
       <figure class="g wide"><img src="img/zip-bag.jpg" alt="DOUZI Customs zip bags with the bean logo" loading="lazy"><figcaption>DOUZI zip bag · 4 × 6 cm<span>Packaging · 2026</span></figcaption></figure>
     </div>
     <div class="gal-hint">Drag / swipe <i>→</i></div>
@@ -79,7 +82,7 @@
       <div class="tile-in"><span class="k">01 — Available now</span><h2>Shop<br><em>Now</em></h2><i>→</i></div>
     </a>
     <a class="tile reveal" href="coming-soon.html">
-      <img src="img/nj-sculpt-front.jpg" alt="" loading="lazy">
+      <img src="img/nj-card.jpg" alt="" loading="lazy">
       <div class="tile-in"><span class="k">02 — On the workbench</span><h2>Coming<br><em>Soon</em></h2><i>→</i></div>
     </a>
   </section>
@@ -135,7 +138,7 @@
 </footer>
 
 <script src="config.js?v=3"></script>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 <script>
 DZ.onData(()=>{
   const all=DZ.visible(), now=all.filter(p=>!p.upcoming).sort((a,b)=>((a.sort||0)-(b.sort||0))||((b.updated||0)-(a.updated||0))), soon=all.filter(p=>p.upcoming);
