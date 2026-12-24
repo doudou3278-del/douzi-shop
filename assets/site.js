@@ -16,11 +16,7 @@ DZ.FALLBACK = [
   {id:'saint-louis-w1',title:'Saint Louis (Wave 1)',
    description:'Saint Louis minifigure, crafted with precision and care and printed on all six sides. Wave 1 includes two hair pieces, one of them an exclusive hair piece with an ahoge.',
    price:268,category:'Minifigs',condition:'New',grade:'A grade',status:'active',
-   images:['img/card.jpg','img/sl-design.jpg','img/sl-front.jpg','img/sl-diorama.jpg','img/sl-back.jpg'],updated:1794442711160},
-  {id:'saint-louis-b',title:'Saint Louis (B Grade)',
-   description:'B-grade printed minifigure, designed by Douzi. B grade means some details may be slightly distorted or blurred, or have small alignment issues, but overall the flaws are negligible.',
-   price:190,category:'Minifigs',condition:'New',grade:'B grade',status:'active',
-   images:['img/sl-front.jpg','img/sl-back.jpg','img/sl-design.jpg'],updated:1794442089984}
+   images:['img/card.jpg','img/sl-design.jpg','img/sl-front.jpg','img/sl-diorama.jpg','img/sl-back.jpg'],updated:1794442711160}
 ];
 // Upcoming figures, shown before they go on sale (no price / buy link yet).
 DZ.UPCOMING = [
@@ -41,23 +37,29 @@ const esc = DZ.esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 DZ.safeSrc = s => (typeof s==='string' && /^(img\/|https:\/\/)/.test(s)) ? s : '';
 const safeLink = s => { const m = typeof s==='string' && s.match(/https:\/\/[^\s"'<>]+/); return m ? m[0] : ''; };
 DZ.fmt = n => '¥' + (Number(n)||0).toFixed(2);
-DZ.WEIDIAN_SHOP = 'https://weidian.com/?userid=1843403327';
-// Weidian item page for each product (matched by id or title). A Weidian link saved in Merchant login overrides these.
-const WEIDIAN_ITEMS = {
-  'saint-louis-w1': 'https://weidian.com/item.html?itemID=7926459680',
-  'saint louis (wave 1)': 'https://weidian.com/item.html?itemID=7926459680',
-  'saint-louis-b': 'https://weidian.com/item.html?itemID=7926422458',
-  'saint louis (b grade)': 'https://weidian.com/item.html?itemID=7926422458'
+DZ.XIANYU_SHOP = 'https://pages.goofish.com/sharexy?userid=2216790396196&bft=personal&bfp=%7B%22userId%22%3A%222216790396196%22%7D&type=1';
+// Xianyu listing for each product (matched by id or title).
+const XIANYU_ITEMS = {
+  'saint-louis-w1': 'https://h5.m.goofish.com/item?id=1097828228950',
+  'saint louis (wave 1)': 'https://h5.m.goofish.com/item?id=1097828228950'
 };
-DZ.weidianItem = p => WEIDIAN_ITEMS[p.id] || WEIDIAN_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
-DZ.weidianLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(weidian\.com|vdian\.com|youshop10\.com)\//i.test(u) ? u : ''; };
+const XIANYU_SINCE = Date.parse('2026-12-24T12:00:00+08:00');
+DZ.xianyuLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(goofish\.com|tb\.cn|xianyu\.com|2\.taobao\.com)\//i.test(u) ? u : ''; };
+// A Xianyu link saved in Merchant login wins once the product has been saved there after the switch back to Xianyu;
+// links saved before that may be old listings, so the list above is used first.
+DZ.xianyuItem = p => {
+  const saved = DZ.xianyuLink(p.buy_url), known = XIANYU_ITEMS[p.id] || XIANYU_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
+  return (saved && (p.updated||0) > XIANYU_SINCE) ? saved : (known || saved);
+};
+// B grade is discontinued: never show it, even if it is still saved in the database.
+const retired = p => /^b\b/i.test(String(p.grade||'').trim()) || /\(b grade\)/i.test(p.title||'');
 DZ.soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/,? \d{4}$/,'');
 DZ.link = p => 'product.html?id=' + encodeURIComponent(p.id);
 
 // Products on sale plus upcoming figures that aren't in the database yet.
 DZ.visible = () => {
   const norm=t=>String(t||'').trim().toLowerCase();
-  const live=DZ.products.filter(p=>p.status!=='hidden');
+  const live=DZ.products.filter(p=>p.status!=='hidden' && !retired(p));
   return live.concat(DZ.UPCOMING.filter(u=>!live.some(p=>p.id===u.id||norm(p.title).startsWith(norm(u.title)))));
 };
 DZ.find = id => {
@@ -161,7 +163,7 @@ DZ.menu = () => {
   const here=(location.pathname.split('/').pop()||'index.html');
   const m=document.createElement('div'); m.className='menu'; m.id='menu'; m.setAttribute('aria-hidden','true');
   m.innerHTML=`<nav class="menu-links">${PAGES.map(([h,t],i)=>`<a href="${h}"${h===here?' class="on" aria-current="page"':''}><i>${String(i+1).padStart(2,'0')}</i><span>${t}</span></a>`).join('')}</nav>
-    <div class="menu-foot"><a href="${DZ.WEIDIAN_SHOP}" target="_blank" rel="noopener">微店 Weidian shop ↗</a><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Crafted with precision and care</span></div>`;
+    <div class="menu-foot"><a href="${esc(DZ.XIANYU_SHOP)}" target="_blank" rel="noopener">闲鱼 Xianyu shop ↗</a><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Crafted with precision and care</span></div>`;
   document.body.appendChild(m);
   const set=open=>{ document.body.classList.toggle('menu-open',open); btn.setAttribute('aria-expanded',open); m.setAttribute('aria-hidden',!open); btn.querySelector('span').textContent=open?'Close':'Menu'; };
   btn.addEventListener('click',()=>set(!document.body.classList.contains('menu-open')));
