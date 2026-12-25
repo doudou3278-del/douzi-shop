@@ -232,7 +232,7 @@
 .pd-thumbs button.on,.pd-thumbs button:hover{opacity:1;border-color:var(--accent)}
 .pd-thumbs img{width:100%;height:100%;object-fit:cover}
 .pd-info h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.6vw,64px);line-height:1;margin:16px 0 18px}
-.pd-info .price{font-family:var(--mono);font-size:22px}
+.pd-info .price,.nx-body .price{font-family:var(--mono);font-size:22px}
 .pd-info .desc{color:#bdb9b1;margin:24px 0;font-size:15px;white-space:pre-line}
 .pd-info .how{margin-top:0}
 .pd-pack{display:flex;gap:14px;align-items:center;margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:4px}

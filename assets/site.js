@@ -18,9 +18,9 @@ DZ.FALLBACK = [
    price:268,category:'Minifigs',condition:'New',grade:'A grade',status:'active',
    images:['img/card.jpg','img/sl-design.jpg','img/sl-front.jpg','img/sl-diorama.jpg','img/sl-back.jpg'],updated:1794442711160}
 ];
-// Upcoming figures, shown before they go on sale (no price / buy link yet).
+// Upcoming figures, shown before they go on sale (no buy link yet; price is optional).
 DZ.UPCOMING = [
-  {id:'new-jersey',title:'New Jersey',category:'Minifigs',upcoming:'Jan 3, 2027',no:'002',
+  {id:'new-jersey',title:'New Jersey',price:330,category:'Minifigs',upcoming:'Jan 3, 2027',no:'002',
    description:'Azur Lane New Jersey custom minifigure in her bunny outfit, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
    images:['img/nj-card.jpg','img/nj-design.jpg','img/nj-front.jpg','img/nj-diorama.jpg','img/nj-back.jpg','img/nj-side.jpg','img/sl-nj-duo.jpg']},
   {id:'raffaello',sheet:true,title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
@@ -85,7 +85,7 @@ DZ.card = p => {
     </div>
     <div class="meta">
       <div><div class="cat">${esc(p.category)}</div><h3>${esc(p.title)}</h3></div>
-      <div class="price${p.upcoming?' soon':''}">${p.upcoming?(/^tba$/i.test(p.upcoming)?'Date TBA':esc(p.upcoming)):DZ.fmt(p.price)}</div>
+      <div class="price${p.upcoming?' soon':''}">${p.upcoming?(p.price?DZ.fmt(p.price):/^tba$/i.test(p.upcoming)?'Date TBA':esc(p.upcoming)):DZ.fmt(p.price)}</div>
     </div>
   </a>`;
 };

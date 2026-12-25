@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
 </footer>
 
 <script src="config.js?v=3"></script>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/site.js?v=9"></script>
 <script>
 const $=DZ.$, esc=DZ.esc;
 const id=new URLSearchParams(location.search).get('id')||'';
@@ -64,6 +64,7 @@ function render(){
   if(p.upcoming){
     const tba=/^tba$/i.test(p.upcoming)||p.approx;
     price=p.approx?'Expected '+p.upcoming:tba?'Release date TBA':'Releases '+p.upcoming;
+    if(p.price) price=DZ.fmt(p.price)+' · '+price;
     buy=`<a class="btn primary buy off">${tba?'Coming soon on 闲鱼':'Coming '+esc(DZ.soonShort(p.upcoming))+' on 闲鱼'}</a>`;
     note=tba?'Exact date to be announced. Follow us on Xianyu to hear first.':'Orders open '+esc(p.upcoming)+', 00:00 China time. Follow us on Xianyu to hear first.';
   } else {
