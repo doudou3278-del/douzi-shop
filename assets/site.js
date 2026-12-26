@@ -18,10 +18,10 @@ DZ.FALLBACK = [
    price:268,category:'Minifigs',condition:'New',grade:'A grade',status:'active',
    images:['img/card.jpg','img/sl-design.jpg','img/sl-front.jpg','img/sl-diorama.jpg','img/sl-back.jpg'],updated:1794442711160}
 ];
-// Upcoming figures, shown before they go on sale (no buy link yet; price is optional).
+// Built-in figures that aren't in the database: `upcoming` ones have no buy link yet; without it they are on sale.
 DZ.UPCOMING = [
-  {id:'new-jersey',title:'New Jersey',price:330,category:'Minifigs',upcoming:'Jan 3, 2027',no:'002',
-   description:'Azur Lane New Jersey custom minifigure in her bunny outfit, printed on all six sides with a custom sculpted hair piece. Releasing January 3, 2027 at 00:00 China time.',
+  {id:'new-jersey',title:'New Jersey',price:330,category:'Minifigs',condition:'New',status:'active',no:'002',sort:1000,
+   description:'Azur Lane New Jersey custom minifigure in her bunny outfit, printed on all six sides with a custom sculpted hair piece.',
    images:['img/nj-card.jpg','img/nj-design.jpg','img/nj-front.jpg','img/nj-diorama.jpg','img/nj-back.jpg','img/nj-side.jpg','img/sl-nj-duo.jpg']},
   {id:'raffaello',sheet:true,title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
    description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
@@ -37,20 +37,25 @@ const esc = DZ.esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<
 DZ.safeSrc = s => (typeof s==='string' && /^(img\/|https:\/\/)/.test(s)) ? s : '';
 const safeLink = s => { const m = typeof s==='string' && s.match(/https:\/\/[^\s"'<>]+/); return m ? m[0] : ''; };
 DZ.fmt = n => '¥' + (Number(n)||0).toFixed(2);
-DZ.XIANYU_SHOP = 'https://pages.goofish.com/sharexy?userid=2216790396196&bft=personal&bfp=%7B%22userId%22%3A%222216790396196%22%7D&type=1';
-// Xianyu listing for each product (matched by id or title).
-const XIANYU_ITEMS = {
-  'saint-louis-w1': 'https://h5.m.goofish.com/item?id=1097828228950',
-  'saint louis (wave 1)': 'https://h5.m.goofish.com/item?id=1097828228950'
+DZ.TAOBAO_SHOP = 'https://shop253716956.taobao.com/';
+// Taobao listing for each product (matched by id or title).
+const TAOBAO_ITEMS = {
+  'saint-louis-w1': 'https://item.taobao.com/item.htm?id=1111403481211',
+  'saint louis (wave 1)': 'https://item.taobao.com/item.htm?id=1111403481211',
+  'new-jersey': 'https://item.taobao.com/item.htm?id=1112521044602',
+  'new jersey': 'https://item.taobao.com/item.htm?id=1112521044602'
 };
-const XIANYU_SINCE = Date.parse('2026-12-24T12:00:00+08:00');
-DZ.xianyuLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(goofish\.com|tb\.cn|xianyu\.com|2\.taobao\.com)\//i.test(u) ? u : ''; };
-// A Xianyu link saved in Merchant login wins once the product has been saved there after the switch back to Xianyu;
-// links saved before that may be old listings, so the list above is used first.
-DZ.xianyuItem = p => {
-  const saved = DZ.xianyuLink(p.buy_url), known = XIANYU_ITEMS[p.id] || XIANYU_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
-  return (saved && (p.updated||0) > XIANYU_SINCE) ? saved : (known || saved);
+const TAOBAO_SINCE = Date.parse('2026-12-26T13:00:00+08:00');
+// 2.taobao.com is the address of another marketplace, so it doesn't count as Taobao.
+DZ.taobaoLink = s => { const u = safeLink(s); return /^https:\/\/([a-z0-9-]+\.)*(taobao\.com|tmall\.com|tb\.cn)\//i.test(u) && !/^https:\/\/2\.taobao/i.test(u) ? u : ''; };
+// A link saved in Merchant login is used only if the product was saved there after the move to Taobao;
+// anything older points to a previous shop.
+DZ.taobaoItem = p => {
+  const saved = (p.updated||0) > TAOBAO_SINCE ? DZ.taobaoLink(p.buy_url) : '';
+  return saved || TAOBAO_ITEMS[p.id] || TAOBAO_ITEMS[String(p.title||'').trim().toLowerCase()] || '';
 };
+// Shop address from Merchant login: only a real shop address counts, since older short links may lead to a previous shop.
+DZ.shopLink = () => { const u = safeLink(DZ.settings.shop_url); return /^https:\/\/shop[a-z0-9-]*\.(m\.)?taobao\.com(\/|\?|$)/i.test(u) ? u : DZ.TAOBAO_SHOP; };
 // B grade is discontinued: never show it, even if it is still saved in the database.
 const retired = p => /^b\b/i.test(String(p.grade||'').trim()) || /\(b grade\)/i.test(p.title||'');
 DZ.soonShort = u => /^tba$/i.test(u) ? 'Soon' : u.replace(/,? \d{4}$/,'');
@@ -102,7 +107,7 @@ DZ.libs.then(async () => {
       sb.from('products').select('*').eq('status','active').order('sort',{ascending:true}).order('updated_at',{ascending:false}),
       sb.from('settings').select('*').eq('id',1).maybeSingle()
     ]);
-    if(!s.error && s.data){ DZ.settings.xianyu_url=s.data.xianyu_url||''; }
+    if(!s.error && s.data){ DZ.settings.shop_url=s.data.xianyu_url||''; }
     if(!p.error && Array.isArray(p.data)){
       DZ.products=p.data.map(r=>({...r,price:Number(r.price),updated:Date.parse(r.updated_at)||0,images:window.DOUZI_IMAGES(r.images)}));
     }
@@ -137,7 +142,7 @@ DZ.countdown = (el, dropISO, onLive) => {
     setTimeout(tick,1000-(Date.now()%1000));
   })();
 };
-DZ.DROPS = { wave1:'2026-12-25T00:00:00+08:00', newJersey:'2027-01-03T00:00:00+08:00' };
+DZ.DROPS = { wave1:'2026-12-25T00:00:00+08:00' };
 
 /* ---------- scroll reveals ---------- */
 let io;
@@ -163,7 +168,7 @@ DZ.menu = () => {
   const here=(location.pathname.split('/').pop()||'index.html');
   const m=document.createElement('div'); m.className='menu'; m.id='menu'; m.setAttribute('aria-hidden','true');
   m.innerHTML=`<nav class="menu-links">${PAGES.map(([h,t],i)=>`<a href="${h}"${h===here?' class="on" aria-current="page"':''}><i>${String(i+1).padStart(2,'0')}</i><span>${t}</span></a>`).join('')}</nav>
-    <div class="menu-foot"><a href="${esc(DZ.XIANYU_SHOP)}" target="_blank" rel="noopener">闲鱼 Xianyu shop ↗</a><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Crafted with precision and care</span></div>`;
+    <div class="menu-foot"><a href="${esc(DZ.TAOBAO_SHOP)}" target="_blank" rel="noopener">淘宝 Taobao shop ↗</a><a href="mailto:douzicustoms@outlook.com">douzicustoms@outlook.com</a><span>Crafted with precision and care</span></div>`;
   document.body.appendChild(m);
   const set=open=>{ document.body.classList.toggle('menu-open',open); btn.setAttribute('aria-expanded',open); m.setAttribute('aria-hidden',!open); btn.querySelector('span').textContent=open?'Close':'Menu'; };
   btn.addEventListener('click',()=>set(!document.body.classList.contains('menu-open')));

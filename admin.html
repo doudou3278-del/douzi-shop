@@ -127,7 +127,7 @@
       <h3 style="font-size:18px;margin-bottom:14px">店铺设置</h3>
       <form id="setForm">
         <div class="field"><label for="wx">微信号（顾客复制的联系方式）</label><input id="wx" maxlength="60"></div>
-        <div class="field"><label for="xy">闲鱼主页链接（商品没填闲鱼链接时，购买按钮会跳到这里；留空则用默认主页）</label><input id="xy" maxlength="600" placeholder="https://m.tb.cn/..."></div>
+        <div class="field"><label for="xy">淘宝店铺地址（商品没填淘宝链接时，购买按钮会跳到这里；留空则用默认店铺。请填 shop 开头的店铺网址，不要填短链接）</label><input id="xy" maxlength="600" placeholder="https://shop253716956.taobao.com/"></div>
         <button class="btn primary" type="submit">保存设置</button>
       </form>
     </div>
@@ -149,7 +149,7 @@
       <div class="field"><label for="fGrade">等级 Grade（可空）</label><input id="fGrade" maxlength="40" placeholder="A grade"></div>
       <div class="field"><label for="fSort">排序（数字小的在前）</label><input id="fSort" type="number" step="1"></div>
     </div>
-    <div class="field"><label for="fBuy">闲鱼商品链接（在闲鱼商品页点"分享→复制链接"，整段粘贴进来即可）</label><input id="fBuy" maxlength="600" placeholder="https://m.tb.cn/..."></div>
+    <div class="field"><label for="fBuy">淘宝商品链接（在淘宝商品页点"分享→复制链接"，整段粘贴进来即可）</label><input id="fBuy" maxlength="600" placeholder="https://e.tb.cn/..."></div>
     <div class="field"><label for="fDesc">商品描述（英文）</label><textarea id="fDesc" maxlength="3000"></textarea></div>
     <div class="field"><label>商品图片（第一张是封面，用箭头调整顺序）</label>
       <div class="imgs" id="fImgs"></div>
@@ -171,7 +171,7 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'¥'+(Number(n)||0).toFixed(2);
-// pull the first https link out of a pasted Xianyu share text
+// pull the first https link out of a pasted Taobao share text
 const extractLink=s=>{ const m=String(s||'').match(/https:\/\/[^\s"'<>，。】]+/); return m?m[0]:''; };
 const BUCKET='product-images';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600);}
@@ -220,7 +220,7 @@ function renderList(){
   $('#list').innerHTML=products.length?products.map(p=>{const im=(p.images||[])[0];return `
     <div class="row" data-id="${esc(p.id)}">
       ${im?`<img src="${esc(im)}" alt="">`:'<div class="ph"></div>'}
-      <div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.category)} · ${fmt(p.price)}${p.grade?' · '+esc(p.grade):''} · ${/goofish\.com|tb\.cn|xianyu\.com|2\.taobao\.com/i.test(p.buy_url||'')?'<span style="color:#7ee2a8">已填闲鱼链接</span>':'<span style="color:#e5a54d">未填闲鱼链接</span>'}</div></div>
+      <div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.category)} · ${fmt(p.price)}${p.grade?' · '+esc(p.grade):''} · ${Date.parse(p.updated_at)>Date.parse('2026-12-26T13:00:00+08:00')&&/tb\.cn|taobao\.com|tmall\.com/i.test(p.buy_url||'')?'<span style="color:#7ee2a8">已填淘宝链接</span>':'<span style="color:#e5a54d">未填淘宝链接</span>'}</div></div>
       <div class="st"><span class="pill ${p.status==='hidden'?'off':'on'}">${p.status==='hidden'?'已下架':'上架中'}</span></div>
       <div class="acts">
         <button class="btn ghost" data-a="edit">编辑</button>
