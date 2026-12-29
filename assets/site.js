@@ -23,9 +23,9 @@ DZ.UPCOMING = [
   {id:'new-jersey',title:'New Jersey',price:330,category:'Minifigs',condition:'New',status:'active',no:'002',sort:1000,
    description:'Azur Lane New Jersey custom minifigure in her bunny outfit, printed on all six sides with a custom sculpted hair piece.',
    images:['img/nj-card.jpg','img/nj-design.jpg','img/nj-front.jpg','img/nj-diorama.jpg','img/nj-back.jpg','img/nj-side.jpg','img/sl-nj-duo.jpg']},
-  {id:'raffaello',sheet:true,title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
-   description:'Azur Lane Raffaello custom minifigure, printed on all six sides — gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
-   images:['img/raffaello-print.jpg']}
+  {id:'raffaello',title:'Raffaello',category:'Minifigs',upcoming:'Mid-January 2027',approx:true,no:'003',
+   description:'Azur Lane Raffaello custom minifigure, printed on all six sides, with a custom sculpted hair piece with gold horns, a white hat and a red ribbon. Gold eyes, white puffed sleeves with red ribbon crosses, black leotard with gold trim, Italian tricolor details and white thigh-high boots. Expected mid-January 2027; exact date to be announced.',
+   images:['img/rf-card.jpg','img/raffaello-print.jpg','img/rf-front.jpg','img/rf-angle.jpg']}
 ];
 DZ.CATS = ['All','Minifigs','Accessories','Other'];
 DZ.products = DZ.FALLBACK.slice();
